@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MESSAGES — JAEHYUN DAY</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Jaehyun Day</a>
+    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
+  </header>
+
+  <main>
+    <!-- ===== 우체통 (js/messages.js) =====
+         우체통을 누르면 부들부들 떨다가 → 펑! 별 모양 쪽지가 쏟아져 각자 자리를 찾아가요 -->
+    <section class="post" id="post">
+      <div class="post-head">
+        <h1 class="glow">Letters <em>for Jaehyun</em></h1>
+        <p class="post-count"><b id="msg-count"></b>통의 쪽지가 우체통에 꽉 찼어요</p>
+      </div>
+      <button class="mailbox" id="mailbox" aria-label="우체통 열기">
+        <svg viewBox="0 0 220 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="mb-red" x1="0" x2="1"><stop offset="0" stop-color="#b81f37"/><stop offset=".4" stop-color="#ea3f57"/><stop offset=".7" stop-color="#e2384f"/><stop offset="1" stop-color="#a5182f"/></linearGradient>
+          </defs>
+          <rect x="96" y="210" width="28" height="84" rx="4" fill="#26338a"/>
+          <ellipse cx="110" cy="294" rx="44" ry="7" fill="#151d55"/>
+          <path d="M30 210 V84 a80 80 0 0 1 160 0 V210 a12 12 0 0 1 -12 12 H42 a12 12 0 0 1 -12 -12z" fill="url(#mb-red)"/>
+          <path d="M44 86 a66 66 0 0 1 132 0" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
+          <!-- 입구 (부풀어 오르는 뚜껑) -->
+          <rect class="mb-slot" x="62" y="96" width="96" height="16" rx="8" fill="#5c0c1a"/>
+          <rect class="mb-flap" x="58" y="88" width="104" height="14" rx="7" fill="#f25a70"/>
+          <!-- 이름표 -->
+          <rect x="66" y="138" width="88" height="44" rx="10" fill="#fff5dc"/>
+          <text x="110" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="#b81f37" font-family="sans-serif">TO. JAEHYUN</text>
+          <text x="110" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#26338a" font-family="sans-serif">12.04 ✦</text>
+          <!-- 깃발 -->
+          <g class="mb-flag"><rect x="188" y="70" width="6" height="70" rx="3" fill="#26338a"/><path d="M194 72 h28 l-8 12 l8 12 h-28z" fill="#ffd76a"/></g>
+          <path d="M108 40l3 7 7.5.6-5.7 5 1.8 7.4L108 56l-6.6 4 1.8-7.4-5.7-5 7.5-.6z" fill="#ffd76a"/>
+        </svg>
+        <span class="peek" aria-hidden="true"><i>✦</i><i>★</i><i>✧</i></span>
+      </button>
+      <p class="post-hint" id="post-hint">✦ 우체통을 눌러보세요 ✦</p>
+    </section>
+
+    <!-- 쏟아진 별 쪽지들이 정리되는 곳 -->
+    <section class="star-wall" id="star-wall" hidden></section>
+  </main>
+
+  <!-- 쪽지를 누르면 열리는 창 -->
+  <dialog class="note-view" id="note-view">
+    <div class="nv-paper" id="nv-paper">
+      <p class="tiny" id="nv-no"></p>
+      <p class="nv-to hand">To. 재현</p>
+      <p class="nv-text" id="nv-text"></p>
+      <p class="nv-from hand" id="nv-from"></p>
+    </div>
+    <div class="nv-ctrl">
+      <button class="round" id="nv-prev" aria-label="이전 쪽지">←</button>
+      <button class="round" id="nv-close" aria-label="닫기">✕</button>
+      <button class="round" id="nv-next" aria-label="다음 쪽지">→</button>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
+    <p>© 2026 JAEHYUN DAY</p>
+  </footer>
+
+  <script src="data/letters.js"></script>
+  <script src="js/messages.js"></script>
+</body>
+</html>

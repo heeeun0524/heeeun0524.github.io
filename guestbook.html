@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUESTBOOK — JAEHYUN DAY</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Jaehyun Day</a>
+    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
+  </header>
+
+  <main>
+    <!-- ===== 첫 부분: 가운데 '재현이 별' 둘레를 방명록이 공전해요 (js/guestbook.js 의 '궤도') =====
+         재현이 별을 누르면 별 속으로 빨려 들어가듯 확대되며 방명록 전체 보기로 넘어가요 -->
+    <section class="gb-hero" id="gb-hero">
+      <div class="gb-title">
+        <h1 class="glow gb-big">Leave a message <em>for Jaehyun</em></h1>
+        <p class="gb-lead">재현이 별 둘레를 <b id="gb-count-hero">0</b>개의 마음이 돌고 있어요</p>
+      </div>
+      <div class="gb-sky">
+        <div class="gb-orbit" id="gb-orbit" aria-hidden="true"></div>
+        <button class="jh-star" id="jh-star" aria-label="재현이 별을 눌러 방명록 모두 보기">
+          <!-- 재현이 별: 궤도의 작은 별들과 같은 '통통하고 살짝 비뚤어진 별'을 크게 -->
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><radialGradient id="jh-g" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffe07a"/></radialGradient></defs>
+            <path d="M102 10 Q116 54 128 64 Q170 62 190 72 Q160 100 150 116 Q160 156 158 188 Q124 166 100 156 Q72 168 38 186 Q46 150 52 118 Q30 96 10 74 Q48 64 72 62 Q88 46 102 10Z" fill="url(#jh-g)" stroke="#fff8e6" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <span class="jh-name">명재현</span>
+          <span class="jh-tap">눌러서 모두 보기 ✦</span>
+        </button>
+      </div>
+      <!-- 이 알약 버튼을 누르면 버튼이 그대로 커져서 쓰기 창이 돼요 -->
+      <button class="gb-open btn warm" id="gb-open" type="button">✎ 축하 한마디 남기기</button>
+      <p class="gb-note">이름과 메시지만 적어주세요. 연락처 같은 개인정보는 적지 말아주세요.</p>
+    </section>
+
+    <!-- ===== 세부 내용: 방명록 전체 (재현이 별을 눌러야 보여요) ===== -->
+    <section class="gb-detail" id="gb-detail" hidden>
+      <div class="gb-detail-head">
+        <button class="btn" id="gb-back">← 재현이 별로 돌아가기</button>
+        <h2 class="glow"><b id="gb-total">0</b> <em>messages</em></h2>
+        <p class="status" id="gb-status-list"></p>
+      </div>
+      <div class="gb-wall" id="gb-list"></div>
+      <div class="gb-more-wrap"><button class="btn gb-more" id="gb-more" hidden>더 보기</button></div>
+    </section>
+  </main>
+
+  <!-- 쓰기 창 (평소엔 숨어 있다가 위 버튼을 누르면 열려요) -->
+  <dialog class="gb-sheet glass" id="gb-sheet">
+    <form class="gb-form" id="gb-form">
+      <div class="gb-sheet-top">
+        <p class="tiny">To. Jaehyun</p>
+        <button class="round" id="gb-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <label for="gb-name">NAME</label>
+      <input id="gb-name" maxlength="20" placeholder="닉네임 (20자까지)" autocomplete="off" required>
+      <label for="gb-msg">MESSAGE</label>
+      <textarea id="gb-msg" maxlength="300" placeholder="생일 축하 메시지 (300자까지)" required></textarea>
+      <!-- 글자 수 막대: 쓸수록 차오르고, 거의 다 차면 살구색 -->
+      <div class="gb-meter"><i id="gb-meter"></i></div>
+      <p class="count" id="gb-count">0 / 300</p>
+      <button class="gb-send btn warm" id="gb-submit" type="submit"><span class="label">별에 띄워 보내기</span><span class="plane" aria-hidden="true">✦</span></button>
+      <p class="status" id="gb-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
+    <p>© 2026 JAEHYUN DAY</p>
+  </footer>
+
+  <!-- type="module": Firebase 도구를 불러오는 방식이라 꼭 필요해요 -->
+  <script type="module" src="js/guestbook.js"></script>
+</body>
+</html>

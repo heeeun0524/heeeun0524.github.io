@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUOTES — JAEHYUN DAY</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Jaehyun Day</a>
+    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h1 class="glow">The words <em>he gave us</em></h1>
+      <p class="ko-sub">재현이의 말들</p>
+      <p>연도 하나가 책 한 권이에요. 스크롤을 내리면 책장이 옆으로 흘러가고, 가운데에 온 책이 책장에서 쏙 빠져나와요. 어록이 많은 해일수록 책이 두꺼워요.</p>
+    </section>
+
+    <!-- ===== 책장 (js/quote-book.js) =====
+         이 상자가 길어서, 스크롤하는 동안 안쪽 책장이 화면에 붙어 있어요 -->
+    <section class="shelf" id="shelf">
+      <div class="shelf-stage">
+        <div class="shelf-row" id="shelf-row"></div>
+        <div class="shelf-board" aria-hidden="true"></div>
+        <p class="shelf-hint" id="shelf-hint">Scroll ✦ 가운데 책을 눌러 펼쳐보세요</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 책 읽기 화면: 책(8) : 목차(2) ===== -->
+  <div class="reader" id="reader" hidden>
+    <div class="reader-top">
+      <button class="round" id="rd-close" aria-label="책장으로 돌아가기">✕</button>
+      <p class="tiny" id="rd-title"></p>
+      <button class="btn rd-toc-btn" id="rd-toc-btn">목차</button>
+    </div>
+    <div class="reader-body">
+      <div class="fb-wrap" id="fb-wrap">
+        <div class="fb" id="fb"></div>
+        <div class="fb-ctrl">
+          <button class="round" id="fb-prev" aria-label="이전 쪽">‹</button>
+          <span id="fb-page"></span>
+          <button class="round" id="fb-next" aria-label="다음 쪽">›</button>
+        </div>
+      </div>
+      <nav class="toc glass" id="toc" aria-label="목차">
+        <p class="toc-head">Contents</p>
+        <ol id="toc-list"></ol>
+      </nav>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
+    <p>© 2026 JAEHYUN DAY</p>
+  </footer>
+
+  <script src="data/quotes.js"></script>
+  <script src="js/quote-book.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TO ME — JAEHYUN DAY</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Jaehyun Day</a>
+    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h1 class="glow">Jaehyun, <em>to me</em></h1>
+      <p class="ko-sub">나에게 재현이란?</p>
+      <p>팬들의 답 하나가 안개꽃 한 송이가 돼요. 스크롤을 내리면 꽃다발이 채워지고, 꽃을 누르면 그 사람의 답을 읽을 수 있어요.</p>
+    </section>
+
+    <!-- ===== 안개꽃 다발 (js/letters.js) =====
+         이 상자가 길어서, 스크롤하는 동안 안쪽 무대가 화면에 붙어 있어요 -->
+    <section class="bouquet" id="bouquet">
+      <div class="bq-stage" id="bq-stage">
+        <div class="bq-art" id="bq-art">
+          <svg id="bq-svg" viewBox="0 0 600 720" aria-label="팬들의 답으로 채워지는 안개꽃 다발"></svg>
+        </div>
+        <p class="bq-info"><b id="bq-count">0</b> <span>/ <span id="bq-total"></span> 송이</span><br><small id="bq-hint">스크롤을 내려 꽃다발을 채워주세요</small></p>
+
+        <!-- 꽃을 누르면 오른쪽에서 나타나는 유리 창 -->
+        <aside class="bq-panel glass" id="bq-panel" aria-live="polite" hidden>
+          <div class="bq-top">
+            <span class="tiny" id="bq-no"></span>
+            <button class="round" id="bq-close" aria-label="닫기">✕</button>
+          </div>
+          <div class="bq-body" id="bq-body">
+            <p class="bq-answer" id="bq-answer"></p>
+            <p class="bq-who" id="bq-who"></p>
+          </div>
+          <div class="bq-nav">
+            <button class="round" id="bq-prev" aria-label="이전 답">←</button>
+            <button class="btn" id="bq-random">✦ 아무 꽃이나</button>
+            <button class="round" id="bq-next" aria-label="다음 답">→</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
+    <p>© 2026 JAEHYUN DAY</p>
+  </footer>
+
+  <script src="data/letters.js"></script>
+  <script src="js/letters.js"></script>
+</body>
+</html>

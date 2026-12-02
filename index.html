@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAEHYUN DAY — 사랑은 넘쳐야 해</title>
+
+  <!-- 트위터·카톡에 링크를 올렸을 때 뜨는 미리보기 카드 -->
+  <meta name="description" content="사랑은 넘쳐야 해 — 명재현 생일 기념 온라인 생일 카페 · 2026.12.04">
+  <meta property="og:title" content="JAEHYUN DAY — 사랑은 넘쳐야 해">
+  <meta property="og:description" content="명재현 생일 기념 온라인 생일 카페 · 2026.12.04">
+  <meta property="og:image" content="images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.png">
+
+  <!-- 글꼴 (본문: 프리텐다드 / 기울임 장식: Instrument Serif / 손글씨: 개구) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 카운트다운·페이지 전환·별 효과 (반드시 head 안에!) -->
+  <script src="js/common.js"></script>
+</head>
+<body>
+
+  <!-- ===== 시작 화면 ①: 오늘의 다이어리 꾸미기 (js/intro.js) ===== -->
+  <section class="intro" id="intro" aria-label="다이어리 꾸미기">
+    <div class="intro-head">
+      <h2 class="crayon-title" data-crayon>오늘의 다이어리 꾸미기</h2>
+      <p class="hint">아래 스티커를 끌어서 다이어리를 꾸며주세요. 누르기만 해도 붙어요!</p>
+    </div>
+
+    <div class="diary-wrap">
+      <div class="diary" id="diary">
+        <!-- 왼쪽 쪽: 오늘의 일기 (★ 내용은 여기서 바꿔요) -->
+        <div class="page left">
+          <p class="diary-title crayon-title small" data-crayon="deep">재현이 생일 일기</p>
+          <p class="diary-date hand"><span>날짜 : 2026. 12. 04 (금)</span><span class="weather">날씨 : ☀ 맑음</span></p>
+          <div class="diary-text hand">
+            <p>오늘은 재현이 생일이다!</p>
+            <p>아침부터 괜히 두근두근.</p>
+            <p>케이크에 초를 꽂고 소원을 빌어야지.</p>
+            <p>올해도 재현이가 많이 웃었으면 좋겠다.</p>
+            <p>사랑은 넘쳐야 하니까,</p>
+            <p>오늘은 마음껏 축하할 거다 ✦</p>
+          </div>
+        </div>
+        <div class="rings" aria-hidden="true"></div>
+        <!-- 오른쪽 쪽: 스티커를 붙이는 곳. 다 꾸미면 이 쪽이 왼쪽으로 덮여요 (뒷면 = 다이어리 표지) -->
+        <div class="page right" id="deco-page">
+          <div class="face front" id="deco"><p class="deco-hint hand">여기에 스티커를 붙여요 ✦</p></div>
+          <div class="face back"><span class="cover-title crayon-title" data-crayon>2026 다이어리</span><span class="cover-star">✦</span><span class="cover-name">명재현 생일 기록장</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tray glass" id="tray" aria-label="스티커 판"></div>
+    <div class="intro-bar">
+      <span class="deco-count" id="deco-count">0 / 3</span>
+      <button class="btn warm" id="deco-done" disabled>다 꾸몄어요 ✦</button>
+      <button class="intro-skip" id="skip-intro">건너뛰기</button>
+    </div>
+  </section>
+
+  <!-- ===== 시작 화면 ②: 깜깜한 방, 촛불을 끄면 불이 켜져요 (js/candle.js) =====
+       다이어리 화면 '뒤'에 처음부터 깔려 있어서, 다이어리를 덮으면 깜빡임 없이 바로 보여요 -->
+  <div class="lights" id="lights">
+    <div class="lights-inner">
+      <p class="lights-title">Make a <em>wish</em></p>
+      <div class="cake-art" id="cake-art"></div>
+      <!-- 초 위에 겹쳐 둔 투명 버튼 (초를 누르기 쉽게) -->
+      <button class="candle-hit" id="candle-hit" aria-label="촛불 끄기"></button>
+      <p class="lights-hint">✦ 초를 클릭해 보세요 ✦</p>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Jaehyun Day</a>
+    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
+  </header>
+
+  <main>
+    <!-- ===== 첫 화면: 사랑은 넘쳐야 해 (js/love.js) =====
+         팬들의 마음 하나 = 별 하나. 유리병이 가득 차면 넘쳐흘러요 -->
+    <section class="love" id="love">
+      <div class="love-rays" id="love-rays" aria-hidden="true"></div>
+      <canvas class="love-canvas" id="love-canvas" aria-label="별이 유리병을 채우고 넘쳐흐르는 그림"></canvas>
+      <h1 class="love-title glow">Love should<br><em>overflow</em></h1>
+      <p class="love-en">사랑은 넘쳐야 해</p>
+      <p class="love-date">2026. 12. 04<br>Myung Jaehyun</p>
+      <div class="love-meta">
+        <p class="love-count"><b id="love-count">0</b><span>/ <span id="love-total"></span> 개의 별</span></p>
+        <p class="love-sub">재현이에게 모인 마음 하나가 별 하나가 됐어요.</p>
+        <div class="love-parts" id="love-parts"></div>
+      </div>
+    </section>
+
+    <!-- ===== 케이크 캘린더: 단 자체가 열리는 빈티지 케이크 (js/advent.js + data/advent.js) ===== -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Love should overflow</span><i>✦</i><span>Stars fall into the sea</span><i>✦</i><span>Happy Jaehyun Day</span><i>✦</i><span>12.04</span><i>✦</i><span>Love should overflow</span><i>✦</i><span>Stars fall into the sea</span><i>✦</i><span>Happy Jaehyun Day</span><i>✦</i><span>12.04</span><i>✦</i><span>Love should overflow</span><i>✦</i><span>Stars fall into the sea</span><i>✦</i><span>Happy Jaehyun Day</span><i>✦</i><span>12.04</span><i>✦</i><span>Love should overflow</span><i>✦</i><span>Stars fall into the sea</span><i>✦</i><span>Happy Jaehyun Day</span><i>✦</i><span>12.04</span><i>✦</i></div></div>
+
+    <section class="advent" id="advent">
+      <div class="advent-side left">
+        <h2 class="glow">Happy Birthday, <em>Jaehyun</em></h2>
+        <p>케이크 조각을 눌러 열면 안에 선물이 숨어 있어요.<br>열린 조각을 <b>한 번 더</b> 누르면 선물이 열리며 그 방으로 들어가요.</p>
+      </div>
+      <div class="cake-cal" id="cake-cal" aria-label="케이크 모양 캘린더"></div>
+      <div class="advent-side right">
+        <p class="tiny">Boy next door</p>
+        <h2 class="glow">Jae<em>hyun</em></h2>
+        <p>열린 단을 <b>한 번 더</b> 누르면<br>선물이 열리며 이동해요.</p>
+      </div>
+    </section>
+
+    <!-- ===== 활동 연대기: 스크롤하면 사진 카드가 한 장씩 다가와요 (js/chrono.js) ===== -->
+    <section class="chrono" id="chrono">
+      <div class="chrono-stage">
+        <div class="chrono-top">
+          <span class="pill strong">Myung Jaehyun · Chronicle</span>
+          <span class="pill">2023 — 2026</span>
+          <span class="pill live">Since debut</span>
+        </div>
+        <div class="chrono-deck" id="chrono-deck"></div>
+        <div class="chrono-bottom">
+          <p class="chrono-hint">Scroll · Click the front card</p>
+          <div class="chrono-progress">
+            <span id="c-now">01</span><i><b id="c-bar"></b></i><span id="c-total">01</span>
+          </div>
+          <div class="chrono-filter" id="c-filter"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 생일 영상 (설정: data/film.js) ===== -->
+    <section class="film" id="film">
+      <div class="section-head">
+        <div>
+          <p class="tiny">Birthday film</p>
+          <h2 class="glow">A film <em>for you</em></h2>
+        </div>
+        <p>팬들이 함께 만든 생일 영상이에요. 소리를 켜고 크게 봐주세요.</p>
+      </div>
+      <div class="film-frame" id="film-frame"></div>
+    </section>
+  </main>
+
+  <!-- ===== 연대기 카드를 누르면 열리는 상세 창 ===== -->
+  <dialog class="chrono-detail" id="c-detail">
+    <button class="round close" id="c-close" aria-label="닫기">✕</button>
+    <div class="cd-inner">
+      <figure class="cd-photo" id="c-photo"><img alt=""></figure>
+      <div class="cd-info glass">
+        <p class="cd-meta" id="c-meta"></p>
+        <h2 id="c-title"></h2>
+        <p class="cd-text" id="c-text"></p>
+        <p class="cd-row"><span>Date</span><span id="c-date"></span></p>
+        <p class="cd-row" id="c-note-row"><span>Note</span><span id="c-note"></span></p>
+        <div class="cd-ctrl">
+          <button class="round" id="c-prev" aria-label="이전">←</button>
+          <button class="round" id="c-next" aria-label="다음">→</button>
+          <a class="pill-btn" href="guestbook.html">Leave a message</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
+    <p>© 2026 JAEHYUN DAY</p>
+  </footer>
+
+  <script src="data/film.js"></script>
+  <script src="js/film.js"></script>
+  <script src="data/letters.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/cake-art.js"></script>
+  <script src="js/candle.js"></script>
+  <script src="js/love.js"></script>
+  <script src="data/advent.js"></script>
+  <script src="js/advent.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="js/chrono.js"></script>
+</body>
+</html>

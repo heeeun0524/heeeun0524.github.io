@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /guestbook/{messageId} {
+      // 누구나 읽을 수 있음
+      allow read: if true;
+
+      // 쓰기는 아래 조건을 모두 지킬 때만 허용
+      allow create: if
+        // 1) 한국 시간 2026-12-04 00:00 이후에만 (오픈 전 글쓰기 차단)
+        request.time >= timestamp.value(1796310000000)
+        // 2) name, message, createdAt 세 칸만 허용
+        && request.resource.data.keys().hasOnly(['name', 'message', 'createdAt'])
+        // 3) 이름 1~20자
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 20
+        // 4) 메시지 1~300자
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 300
+        // 5) 시간은 서버 시간만 (날짜 조작 방지)
+        && request.resource.data.createdAt == request.time;
+
+      // 수정·삭제는 사이트에서 불가 (관리자는 Firebase 콘솔에서 직접 삭제)
+      allow update, delete: if false;
+    }
+  }
+}
