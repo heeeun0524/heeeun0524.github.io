@@ -31,25 +31,25 @@
 /* ---------- 앨범 ---------- */
 .portrait .a-bg { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
 .portrait .a-book, .portrait .a-flip, .portrait .a-preview, .portrait .a-left-note { display: none; }
-.portrait .a-panel { display: block; left: 40px; top: 170px; width: 1000px; height: 1080px; border-radius: 48px;
+.portrait .a-panel { display: block; left: 40px; top: 170px; width: 1000px; height: 1250px; border-radius: 48px;
   background: #fffdf0; border: 22px solid #b5f1d4; box-shadow: 0 0 0 4px #9edcbd; }
 .portrait .a-letters li { width: 380px; }
 .portrait .a-letters li:nth-child(1) { left: 130px !important; top: 250px !important; }
 .portrait .a-letters li:nth-child(2) { left: 590px !important; top: 250px !important; }
-.portrait .a-letters li:nth-child(3) { left: 130px !important; top: 570px !important; }
-.portrait .a-letters li:nth-child(4) { left: 590px !important; top: 570px !important; }
-.portrait .a-letters li:nth-child(5) { left: 130px !important; top: 890px !important; }
-.portrait .a-letters li:nth-child(6) { left: 590px !important; top: 890px !important; }
+.portrait .a-letters li:nth-child(3) { left: 130px !important; top: 610px !important; }
+.portrait .a-letters li:nth-child(4) { left: 590px !important; top: 610px !important; }
+.portrait .a-letters li:nth-child(5) { left: 130px !important; top: 970px !important; }
+.portrait .a-letters li:nth-child(6) { left: 590px !important; top: 970px !important; }
 .portrait .letter img { width: 320px; height: auto; }
 .portrait .letter .row { width: 320px; }
-.portrait .letter .name { font-size: 56px; }
+.portrait .letter .name { font-size: 50px; }
 .portrait .letter .ago { display: none; }
-.portrait .letter .sub { font-size: 48px; }
-.portrait .a-info { left: 60px; top: 1290px; width: 960px; height: 300px; padding: 40px 60px; }
+.portrait .letter .sub { font-size: 42px; }
+.portrait .a-info { left: 60px; top: 1440px; width: 960px; height: 300px; padding: 40px 60px; }
 .portrait .info-title { font-size: 66px; }
 .portrait .info-text { font-size: 50px; }
-.portrait .a-go { left: 60px; top: 1630px; width: 460px; height: 102px; }
-.portrait .a-credits { left: 560px; top: 1630px; width: 460px; height: 102px; }
+.portrait .a-go { left: 60px; top: 1760px; width: 460px; height: 102px; }
+.portrait .a-credits { left: 560px; top: 1720px; width: 460px; height: 102px; }
 .portrait .a-go span, .portrait .a-credits span { font-size: 54px; }
 .portrait .a-home { left: 950px; top: 40px; width: 100px; height: 100px; }
 .portrait .a-letters li .badge { display: none; }
