@@ -143,12 +143,35 @@ const say = (t) => { status.textContent = t; };
 $('gb-msg').addEventListener('input', () => { $('gb-count').textContent = $('gb-msg').value.length + ' / ' + MSG_MAX; });
 
 function add(d, top) {
-  const li = document.createElement('li');
-  const b = document.createElement('b'); b.textContent = 'From. ' + (d.name || '원도어');
-  const p = document.createElement('p'); p.textContent = d.message || '';
-  li.append(b, p);
-  top ? list.prepend(li) : list.appendChild(li);
+  
+// 편지 전문 팝업 열기
+function openLetter(d) {
+  $('gb-modal-from').textContent = 'From. ' + (d.name || '원도어');
+  $('gb-modal-message').textContent = d.message || '';
+  $('gb-modal').hidden = false;
 }
+
+// 편지 전문 팝업 닫기
+function closeLetter() {
+  $('gb-modal').hidden = true;
+}
+
+$('gb-modal-close').addEventListener('click', closeLetter);
+
+// 팝업 바깥을 누르면 닫기
+$('gb-modal').addEventListener('click', (e) => {
+  if (e.target === $('gb-modal')) closeLetter();
+});
+
+// 목록에 편지 추가
+function add(d, top) {
+  const li = document.createElement('li');
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gb-item';
+  const b = document.createElement('b'); b.textContent = 'From. ' + (d.name || '원도어');
+  const p = document.createElement('p'); p.className = 'gb-preview'; p.textContent = d.message || ''; btn.append(b, p);
+  // 목록을 누르면 전문 표시
+  btn.addEventListener('click', () => openLetter(d)); li.appendChild(btn); top ? list.prepend(li) : list.appendChild(li); }
+
 function stamp() { const s = $('gb-stamp'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
 
 const cfg = window.FIREBASE_CONFIG || {};
