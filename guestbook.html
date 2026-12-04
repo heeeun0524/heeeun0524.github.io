@@ -261,23 +261,40 @@ const WAIT_SECONDS = 30;   // 연속 글쓰기 막기
 const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
 const $ = (id) => document.getElementById(id);
+
 function fit() {
+  // 입력창에 커서가 있을 때는 키보드 때문에 배율을 바꾸지 않음
+  const activeTag = document.activeElement.tagName;
+
+  if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
+    return;
+  }
+
   const portrait = innerWidth / innerHeight < 0.8;
+
   document.body.classList.toggle('portrait', portrait);
-  const s = Math.min(innerWidth / (portrait ? 1080 : 1920), innerHeight / (portrait ? 1920 : 1080));
+
+  const s = Math.min(
+    innerWidth / (portrait ? 1080 : 1920),
+    innerHeight / (portrait ? 1920 : 1080)
+  );
+
   document.documentElement.style.setProperty('--s', s);
 }
-addEventListener('resize', fit); fit();
 
-addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
-    if (!$('gb-modal').hidden) {
-      closeLetter();
-    } else {
-      window.waveTo('index.html#album');
-    }
-  }
-});
+// 화면 크기가 바뀌면 배율 재계산
+addEventListener('resize', fit);
+
+// 입력창에서 나왔을 때 키보드가 내려간 후 배율 재계산
+function refitAfterBlur() {
+  setTimeout(fit, 350);
+}
+
+$('gb-name').addEventListener('blur', refitAfterBlur);
+$('gb-msg').addEventListener('blur', refitAfterBlur);
+
+// 최초 화면 배율 설정
+fit();
 
 
 const list = $('gb-list'), status = $('gb-status'), more = $('gb-more');
