@@ -136,7 +136,17 @@ function fit() {
   document.documentElement.style.setProperty('--s', s);
 }
 addEventListener('resize', fit); fit();
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) window.waveTo('index.html#album'); });
+
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+    if (!$('gb-modal').hidden) {
+      closeLetter();
+    } else {
+      window.waveTo('index.html#album');
+    }
+  }
+});
+
 
 const list = $('gb-list'), status = $('gb-status'), more = $('gb-more');
 const say = (t) => { status.textContent = t; };
