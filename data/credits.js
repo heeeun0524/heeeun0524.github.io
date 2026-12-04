@@ -14,18 +14,18 @@ const CREDITS = {
   title: "Thanks to",
   subtitle: "Recap",
   sections: [
-    { star: "π", title: "PROJECT DIRECTOR", ko: "기획 · 총괄", names: ["기획자 닉네임"] },
-    { star: "ο", title: "PRODUCER", ko: "운영 · 일정 관리", names: ["운영 닉네임1", "운영 닉네임2"] },
-    { star: "ξ", title: "ART DIRECTION", ko: "디자인 · 컬러", names: ["디자인 닉네임"] },
-    { star: "σ", title: "ILLUSTRATION", ko: "일러스트 · 스티커", names: ["그림 닉네임1", "그림 닉네임2"] },
-    { star: "τ", title: "WEB DEVELOPMENT", ko: "사이트 제작", names: ["만든 사람 닉네임"] },
-    { star: "ζ", title: "MOTION", ko: "모션 · 인터랙션", names: ["모션 닉네임"] },
-    { star: "φ", title: "QUOTE ARCHIVE", ko: "어록 아카이브", names: ["정리 담당1", "정리 담당2", "정리 담당3"] },
-    { star: "λ", title: "TRANSLATION", ko: "번역", names: ["번역 닉네임 (EN)", "번역 닉네임 (JP)"] },
-    { star: "δ", title: "BIRTHDAY FILM", ko: "생일 영상", names: ["영상 닉네임"] },
+    { star: "π", title: "PROJECT DIRECTOR", ko: "기획 · 총괄", names: ["@aoexqck 에"] },
+    { star: "ο", title: "PRODUCER", ko: "운영 관리", names: ["@aoexqck 에"] },
+    { star: "ξ", title: "ART DIRECTION", ko: "디자인 · 컬러", names: ["@aoexqck 에"] },
+    { star: "σ", title: "ILLUSTRATION", ko: "일러스트", names: ["@aoexqck 에"] },
+    { star: "τ", title: "WEB DEVELOPMENT", ko: "사이트 제작", names: ["@aoexqck 에"] },
+    { star: "ζ", title: "MOTION", ko: "모션 · 인터랙션", names: ["@aoexqck 에"] },
+    { star: "φ", title: "SURVEY", ko: "폼 설문조사", names: ["@aoexqck 에"] },
+    { star: "λ", title: "ARCHIVING ASSISTANCE", ko: "아카이빙 도움", names: ["구글 시트 제작 및 관리", "@해파리 (가명) "] },
+    { star: "δ", title: "TITLE IDEA", ko: "메인 타이틀 도움", names: ["정신적지주 @윤찬이"] },
     { star: "ε", title: "WITH ONEDOOR", ko: "폼에 참여해 준 원도어", names: "FORM" },   // "FORM" = 아래 참여자 목록을 써요
-    { star: "μ", title: "SPECIAL THANKS", ko: "함께 도와주신 분들", names: ["도움 주신 분1", "도움 주신 분2", "생일카페 사장님", "응원해 준 모든 원도어"] },
-    { star: "γ", title: "HAPPY BIRTHDAY", ko: "오늘의 주인공", names: ["명재현 MYUNG JAEHYUN"], message: "태어나 줘서 고마워. 사랑은 넘쳐야 해 — 생일 축하해, 재현아!" }
+    { star: "μ", title: "SPECIAL THANKS", ko: "나의 정신적 지주들", names: ["@코리도라스(가명)", "공사판 아저씨 @모래", "해피스마일감자 @해시브라운", "클로드 하숙집 주인 @휘휘휘재", "한동민일반인여자친구 @래니", "바이럴 스밍하는 사람 @하청", "운명론자 @이비", "닥스훈트 산책 시키는 사람 @상추", "리우사랑일짱 @뇨뇽", "응원단 1 @소그미", "응원단 2 @포케", "응원단 3 @제도"] },
+    { star: "γ", title: "HAPPY BIRTHDAY", ko: "오늘의 주인공", names: ["명재현 MYUNG JAEHYUN"], message: "재현아 세상에 널 사랑하는 사람들이 이만큼이나 많다! 기죽지마! 항상 사랑해!" }
   ],
 
   // 폼 참여자 (위에서 names: "FORM" 인 섹션에 들어가요)
