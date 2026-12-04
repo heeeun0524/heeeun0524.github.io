@@ -1,0 +1,231 @@
+/* =========================================================
+   JAEHYUN DAY · 게임 화면 (메인 + 앨범)
+   - 모든 위치는 1920 × 1080 시안 기준 px 이에요.
+     일러스트레이터 좌표를 그대로 left / top 에 넣으면 돼요.
+   - ★ 글꼴은 맨 아래 "글꼴" 구역에서 한 번에 바꿔요.
+   ========================================================= */
+
+:root {
+  --font-ko: 'Dongle', sans-serif;          /* 한글 글꼴 */
+  --font-en: 'Hachi Maru Pop', cursive;     /* 영문 주소·숫자 */
+  --ink: #3a2f2a;
+  --ink-soft: #7a6a60;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty;   /* 한글을 낱말 단위로 예쁘게 줄바꿈 */
+  font-family: var(--font-ko);
+  color: var(--ink);
+  background: #fff;
+}
+body.on-album, body.on-manual { background: #fdf3f6 url("../images/game/bg-plaid.webp") center / cover no-repeat; }
+
+/* ---------- 메인 창 틀 (코드로 그려요, --s = 화면 배율) ---------- */
+.frame { position: fixed; inset: 0; background: #fff; }
+body.on-album .frame, body.on-album .t-close, body.on-manual .frame, body.on-manual .t-close { display: none; }
+.frame-head {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(130px * var(--s));
+  background: linear-gradient(180deg, #ffe6f0 0%, #fcc6dc 100%);
+  border-bottom: calc(3px * var(--s)) solid #f8aecd;
+}
+.frame-panel {
+  position: absolute; overflow: hidden;
+  left: calc(46px * var(--s)); right: calc(46px * var(--s));
+  top: calc(170px * var(--s)); bottom: calc(40px * var(--s));
+  border: calc(4px * var(--s)) solid #f7b4d2; border-radius: calc(64px * var(--s));
+  background: #b9d4f5 url("../images/game/bg-sky.webp") center / cover no-repeat;
+}
+.frame-low {
+  position: absolute; left: 0; right: 0; bottom: 0; top: 60%;
+  border-top: calc(4px * var(--s)) solid #f7b4d2;
+  border-radius: calc(150px * var(--s)) calc(150px * var(--s)) 0 0;
+  background: linear-gradient(180deg, #ffe4ee 0%, #fdc4da 100%);
+}
+button.t-close {
+  position: fixed; z-index: 5;
+  right: calc(34px * var(--s)); top: calc(17px * var(--s));
+  width: calc(96px * var(--s)); height: calc(96px * var(--s)); font-size: calc(64px * var(--s));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+img { display: block; user-select: none; -webkit-user-drag: none; }
+
+/* 1920×1080 무대를 화면에 맞춰 통째로 줄여요 (js/game.js 가 --s 를 넣어요) */
+.stage {
+  position: absolute; z-index: 1; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, .5));
+  transform-origin: 50% 50%;
+}
+.scene { position: absolute; inset: 0; }
+.scene[hidden] { display: none; }
+.scene > * { position: absolute; }
+
+/* ---------- 공통 버튼 ---------- */
+.jelly, .pill-pink, .pill-green {
+  border: 0; padding: 0; background: center / 100% 100% no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .15s cubic-bezier(.3,1.6,.5,1), filter .15s;
+  text-decoration: none;
+}
+.jelly:hover, .pill-pink:hover, .pill-green:hover { transform: translateY(-3px); }
+.jelly:active, .pill-pink:active, .pill-green:active { transform: scale(.94); }
+.jelly:focus-visible, .pill-pink:focus-visible, .pill-green:focus-visible, .round-btn:focus-visible, .letter:focus-visible {
+  outline: 4px solid #4a8fe0; outline-offset: 4px;
+}
+.jelly.yellow { background-image: url("../images/game/btn-yellow.webp"); }
+.jelly.yellow:hover { background-image: url("../images/game/btn-yellow-hover.webp"); }
+.jelly.yellow:active { background-image: url("../images/game/btn-yellow-press.webp"); }
+.jelly.pink, .pill-pink { background-image: url("../images/game/btn-pink-small.webp"); }
+.jelly.pink:hover, .pill-pink:hover { background-image: url("../images/game/btn-pink-hover.webp"); }
+.jelly.pink:active, .pill-pink:active { background-image: url("../images/game/btn-pink-press.webp"); }
+.pill-green { background-image: url("../images/game/btn-green-long.webp"); }
+.pill-green:hover { background-image: url("../images/game/btn-green-hover.webp"); }
+.pill-green:active { background-image: url("../images/game/btn-green-press.webp"); }
+
+/* 노란 버튼 위 글자: 하늘색 그라데이션 + 흰 테두리 (시안의 "시작!") */
+.jelly span {
+  font-family: var(--font-ko); font-weight: 700; font-size: 84px; line-height: 1;
+  padding-top: 8px;
+  background: linear-gradient(180deg, #e6f4ff 0%, #a9d3f5 55%, #7fb6e6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 2.5px #ffffff; paint-order: stroke fill;
+  filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 2px rgba(110,100,140,.45));
+}
+.pill-pink span, .pill-green span, .jelly.pink span {
+  font-family: var(--font-ko); font-weight: 700; font-size: 44px; line-height: 1; padding-top: 6px;
+  color: #fff; -webkit-text-stroke: 3px #d14a8b; paint-order: stroke fill;
+  background: none; filter: none;
+}
+.pill-green span { -webkit-text-stroke-color: #2fa84a; font-size: 50px; }
+
+.round-btn {
+  width: 96px; height: 96px; border: 0; padding: 0; border-radius: 50%;
+  background: url("../images/game/btn-round.webp") center / 100% 100% no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px; line-height: 1; color: #c23b86; font-weight: 700;
+  transition: transform .15s cubic-bezier(.3,1.6,.5,1);
+}
+.round-btn:hover { transform: rotate(8deg) scale(1.06); }
+.round-btn:active { transform: scale(.92); }
+
+/* ---------- 장면 1: 메인 ---------- */
+.t-sky  { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.t-win  { left: -2px; top: -3px; width: 1925px; height: 1087px; }
+.t-logo { left: -50px; top: -212px; width: 2021px; height: 1137px; pointer-events: none;
+          animation: bob 5s ease-in-out infinite; }
+.t-start  { left: 682px; top: 768px; width: 555px; height: 91px; }
+.t-manual { left: 682px; top: 880px; width: 555px; height: 91px; }
+.t-hint { left: 0; top: 1000px; width: 1920px; margin: 0; text-align: center;
+          font-size: 40px; color: #b0306f; opacity: 0; transition: opacity .3s; }
+.t-hint.show { opacity: 1; }
+
+/* ---------- 장면 2: 앨범 ---------- */
+.a-bg   { left: -36px; top: -36px; width: 1993px; height: 1153px; }
+.a-book { left: 70px; top: 78px; width: 1387px; height: 924px; }
+.a-flip { left: 106px; top: 106px; width: 1313px; height: 868px; opacity: 0; pointer-events: none;
+          transform-origin: 38% 50%; }
+.a-flip.turn { animation: turn .55s ease-in forwards; }
+
+.a-preview { left: 145px; top: 236px; width: 392px; height: 289px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.a-preview img { width: 250px; height: auto; opacity: .35; transition: opacity .2s; }
+.a-preview.on img { opacity: 1; animation: pop .3s cubic-bezier(.3,1.6,.5,1); }
+.pv-title { margin: 0; font-size: 48px; font-weight: 700; line-height: 1; }
+.a-left-note { left: 145px; top: 560px; width: 392px; margin: 0; font-size: 38px; line-height: 1.05; color: var(--ink-soft); text-align: center; }
+
+.a-letters { left: 0; top: 0; margin: 0; padding: 0; list-style: none; width: 0; height: 0; }
+.a-letters li { position: absolute; width: 200px; }
+.letter {
+  display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left;
+}
+.letter img { width: 192px; height: 139px; transition: transform .15s cubic-bezier(.3,1.6,.5,1), filter .2s; }
+.letter:hover img { transform: translateY(-6px) rotate(-2deg); filter: drop-shadow(0 0 12px var(--glow)) drop-shadow(0 0 4px var(--glow)); }
+.letter.on img { animation: hop .45s ease; filter: drop-shadow(0 0 14px var(--glow)) drop-shadow(0 0 5px var(--glow)); }
+.letter .row, .letter .sub { white-space: nowrap; }
+.letter .row { display: flex; justify-content: space-between; align-items: baseline; width: 192px; margin-top: 4px; }
+.letter .name { font-size: 36px; font-weight: 700; line-height: 1; }
+.letter .ago  { font-size: 26px; font-weight: 300; line-height: 1; color: var(--ink-soft); }
+.letter .sub  { display: block; font-size: 32px; font-weight: 400; line-height: 1; margin-top: 2px; }
+.badge {
+  position: absolute; left: 150px; top: -47px; width: 79px; height: 79px;
+  background: url("../images/game/btn-round.webp") center / 100% 100% no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-en); font-size: 21px; color: #e8364f; pointer-events: none;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.a-info { left: 1491px; top: 325px; width: 369px; height: 263px; padding: 40px 34px 30px;
+          background: url("../images/game/info-box.webp") center / 100% 100% no-repeat;
+          display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.a-info.pop { animation: pop .28s cubic-bezier(.3,1.6,.5,1); }
+.info-title { margin: 0 0 6px; font-size: 46px; font-weight: 700; line-height: 1; color: #c23b86; }
+.info-text  { margin: 0; font-size: 32px; line-height: 1.05; }
+.a-go { left: 1498px; top: 606px; width: 355px; height: 79px; }
+.a-go[disabled] { filter: grayscale(.6) opacity(.7); cursor: default; transform: none; }
+.a-credits { left: 722px; top: 821px; width: 587px; height: 97px; }
+.a-home { left: 1490px; top: 140px; }
+
+/* 장면 바뀔 때 */
+.scene.leave { animation: leave .28s ease-in forwards; }
+.scene.enter { animation: enter .4s cubic-bezier(.3,1.4,.5,1); }
+.stage.fadeout { animation: fadeout .35s ease-in forwards; }
+
+@keyframes bob   { 50% { transform: translateY(-14px); } }
+@keyframes pop   { 0% { transform: scale(.8); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes hop   { 30% { transform: translateY(-16px); } 60% { transform: translateY(0); } 80% { transform: translateY(-5px); } }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@keyframes leave { to { transform: scale(.92); opacity: 0; } }
+@keyframes enter { 0% { transform: scale(.94); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes turn  { 0% { opacity: 1; transform: perspective(2400px) rotateY(0); } 100% { opacity: 0; transform: perspective(2400px) rotateY(-80deg); } }
+@keyframes fadeout { to { opacity: 0; } }
+@keyframes shake { 20%, 60% { transform: rotate(-10deg); } 40%, 80% { transform: rotate(10deg); } }
+.shake { animation: shake .4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ✕ 버튼: 그려준 그림(btn-close) 사용 */
+button.t-close, .m-close {
+  border: 0; padding: 0; border-radius: 50%;
+  background: url("../images/game/btn-close.webp") center / 100% 100% no-repeat;
+  transition: transform .15s cubic-bezier(.3,1.6,.5,1);
+}
+button.t-close span { display: none; }
+button.t-close:hover, .m-close:hover { transform: rotate(8deg) scale(1.06); }
+button.t-close:active, .m-close:active { transform: scale(.92); }
+
+/* ---------- 장면 1-2: 설명서 ---------- */
+.m-win    { left: 80px;  top: 52px;  width: 1760px; height: 976px; }
+.m-close  { left: 1735px; top: 75px; width: 66px; height: 67px; }
+.m-avatar { left: 161px; top: 274px; width: 204px; height: 205px; animation: bob 3.2s ease-in-out infinite; }
+.m-dot    { left: 399px; top: 372px; width: 157px; height: 157px; animation: tw 2.4s ease-in-out infinite; }
+.m-bubble { left: 519px; top: 160px; width: 1269px; height: 687px; }
+.scene.manual:not([hidden]) .m-bubble, .scene.manual:not([hidden]) .m-text { animation: pop .35s cubic-bezier(.3,1.6,.5,1) .1s both; }
+.m-text {
+  left: 640px; top: 228px; width: 1110px; margin: 0; padding: 0; list-style: none; counter-reset: n;
+  font-family: var(--font-ko);
+}
+.m-text li { position: relative; counter-increment: n; padding-left: 70px; margin-bottom: 12px; }
+.m-text li::before {
+  content: counter(n) "."; position: absolute; left: 0; top: 0;
+  font-weight: 700; font-size: 62px; line-height: 54px; color: #f2669c;
+  -webkit-text-stroke: 2px #fff; paint-order: stroke fill;
+}
+.m-text p { margin: 0; }
+.m-text .step { font-weight: 700; font-size: 58px; line-height: 54px; color: #e2558d; }
+.m-text .sub  { font-weight: 400; font-size: 44px; line-height: 42px; color: #8a6450; padding-left: 34px; margin-top: 4px; }
+.m-text em {
+  font-style: normal; color: #d94a85; white-space: nowrap;
+  border: 3px solid #ff8fbb; border-radius: 50%; padding: 0 10px; margin: 0 2px;
+}
+.m-back { left: 1372px; top: 908px; width: 428px; height: 77px; border: 0; padding: 0;
+  background: url("../images/game/btn-green-back.webp") center / 100% 100% no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .15s cubic-bezier(.3,1.6,.5,1); }
+.m-back:hover { transform: translateY(-3px); background-image: url("../images/game/btn-green-hover.webp"); }
+.m-back:active { transform: scale(.94); background-image: url("../images/game/btn-green-press.webp"); }
+.m-back span { font-family: var(--font-ko); font-weight: 700; font-size: 58px; line-height: 1; padding-top: 6px; color: #fff; -webkit-text-stroke: 3px #2fa84a; paint-order: stroke fill; }
+.m-back:focus-visible, .m-close:focus-visible { outline: 4px solid #4a8fe0; outline-offset: 4px; }
+@keyframes tw { 50% { transform: scale(.9); opacity: .75; } }

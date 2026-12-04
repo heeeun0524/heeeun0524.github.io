@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TO.명재현 · JAEHYUN DAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/mail.css">
+<link rel="stylesheet" href="css/portrait.css">
+</head>
+<body class="mail-page tint-green">
+<div class="stage" id="stage">
+  <section class="scene" aria-label="TO.명재현">
+    <div class="mwin" aria-hidden="true"></div>
+    <div class="mwin-head" style="left:71px;top:40px;width:1778px;border-radius:66px 66px 0 0;position:absolute">
+      <img src="images/game/env-green.webp" alt="">
+      <h1>No.104 TO.명재현<small>· 우리가 재현이에게</small></h1>
+    </div>
+    <a class="mclose" href="index.html#album" aria-label="앨범으로 닫기"></a>
+
+    <div class="mbanner">
+      <h2>우리가 재현이에게</h2>
+      <p>봉투를 누르면 편지가 열려요</p>
+      <i class="deco star" style="left:860px;top:6px"></i>
+      <i class="deco heart" style="left:940px;top:54px;animation-delay:-1.2s"></i>
+      <i class="deco dot" style="left:1020px;top:20px;animation-delay:-2s"></i>
+      <i class="deco star" style="left:1180px;top:60px;width:34px;height:34px;animation-delay:-.6s"></i>
+      <i class="deco heart" style="left:1290px;top:4px;animation-delay:-2.4s"></i>
+    </div>
+    <button class="jelly yellow mrandom" id="random"><span>랜덤 뽑기</span></button>
+
+    <div class="mtabs" id="tabs" role="tablist" aria-label="연도"></div>
+    <ul class="mgrid" id="grid" ></ul>
+
+    <a class="m-back mback" href="index.html#album"><span>앨범으로</span></a>
+    <div class="mpager">
+      <button class="round-ctl" id="prev" aria-label="이전 쪽">◀</button>
+      <output id="pg">1 / 1</output>
+      <button class="round-ctl" id="next" aria-label="다음 쪽">▶</button>
+    </div>
+    <p class="mcount" id="count"></p>
+
+    <div class="mpop" id="pop" role="dialog" aria-modal="true" aria-label="편지 읽기" hidden>
+      <div class="mpop-box">
+        <button class="mpop-x" id="pop-x" aria-label="닫기"></button>
+        <div id="pop-body"></div>
+        <div class="mpop-nav">
+          <button class="round-ctl" id="pop-prev" aria-label="이전 편지">◀</button>
+          <button class="round-ctl" id="pop-next" aria-label="다음 편지">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="js/wave.js"></script>
+<script src="data/onedoor.js"></script>
+<script>
+  /* ★ 이 페이지 설정: per = 한 쪽에 몇 개, cols = 몇 칸 */
+  window.PAGE = { kind: 'envelope', data: ONEDOOR, per: 18, cols: 6, to: '재현이에게' };
+</script>
+<script src="js/mail.js"></script>
+</body>
+</html>

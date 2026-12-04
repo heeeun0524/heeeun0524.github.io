@@ -1,84 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GUESTBOOK — JAEHYUN DAY</title>
-  <link rel="icon" href="images/favicon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/common.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방명록 · JAEHYUN DAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/mail.css">
+<link rel="stylesheet" href="css/portrait.css">
+<style>
+/* ===== 방명록: 우편 접수 창구 (보라 봉투 색) ===== */
+.gb-form { left: 110px; top: 330px; width: 760px; height: 560px; padding: 40px 46px; border-radius: 26px; background: #fffef6;
+  border: 5px solid var(--tint-soft); box-shadow: 0 10px 0 var(--tint-soft); font-family: var(--font-ko); display: flex; flex-direction: column; gap: 14px; }
+.gb-form h3 { margin: 0; font-size: 60px; line-height: 1; color: #8f7fe8; font-weight: 700; }
+.gb-form label { font-size: 40px; line-height: 1; color: var(--ink); font-weight: 700; }
+.gb-form input, .gb-form textarea { width: 100%; box-sizing: border-box; border: 3px solid var(--tint-soft); border-radius: 16px; background: #fff;
+  font-family: var(--font-ko); font-size: 44px; color: var(--ink); padding: 8px 18px 2px; outline: none; }
+.gb-form input:focus, .gb-form textarea:focus { border-color: var(--tint); }
+.gb-form textarea { flex: 1 1 auto; resize: none; line-height: 1.05;
+  background: repeating-linear-gradient(180deg, #fff 0 44px, #ece8ff 44px 46px); background-attachment: local; }
+.gb-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.gb-row small { font-size: 34px; color: #a99bc9; }
+.gb-send { position: static; width: 300px; height: 80px; }
+.gb-send span { font-size: 60px; }
+.gb-status { margin: 0; min-height: 40px; font-size: 38px; line-height: 1; color: #d9558a; }
+.gb-stamp { left: 690px; top: 300px; width: 170px; height: 170px; border-radius: 50%; border: 7px double #d4537e; color: #d4537e;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-ko); font-weight: 700;
+  font-size: 44px; line-height: .9; transform: rotate(-14deg) scale(0); opacity: 0; pointer-events: none; background: rgba(255,255,255,.6); }
+.gb-stamp.on { animation: stampin 1.8s ease forwards; }
+@keyframes stampin { 0% { transform: rotate(-14deg) scale(1.8); opacity: 0; } 15% { transform: rotate(-14deg) scale(.95); opacity: 1; } 22%, 80% { transform: rotate(-14deg) scale(1); opacity: 1; } 100% { transform: rotate(-14deg) scale(1); opacity: 0; } }
+.gb-list-win { left: 920px; top: 330px; width: 890px; height: 560px; border-radius: 26px; background: #fffef6; border: 5px solid var(--tint-soft);
+  box-shadow: 0 10px 0 var(--tint-soft); display: flex; flex-direction: column; overflow: hidden; }
+.gb-list-head { flex: 0 0 auto; padding: 16px 30px 6px; font-family: var(--font-ko); font-size: 44px; font-weight: 700; color: #8f7fe8;
+  border-bottom: 3px dashed var(--tint-soft); display: flex; justify-content: space-between; }
+.gb-list { flex: 1 1 auto; overflow-y: auto; margin: 0; padding: 18px 26px; list-style: none; font-family: var(--font-ko); }
+.gb-list li { margin: 0 0 16px; padding: 16px 24px 12px; border-radius: 18px; background: #fff; border: 3px solid #f0ecff; animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+.gb-list b { display: block; font-size: 40px; line-height: 1; color: #8f7fe8; }
+.gb-list p { margin: 6px 0 0; font-size: 40px; line-height: 1.1; color: var(--ink); white-space: pre-line; }
+.gb-more { flex: 0 0 auto; align-self: center; margin: 6px 0 14px; position: static; width: 300px; height: 66px; }
+.gb-more span { font-size: 44px; }
+.gb-more[hidden] { display: none; }
+.gb-form textarea { min-height: 120px; }
+.portrait .gb-form { left: 60px; top: 410px; width: 960px; height: 640px; }
+.portrait .gb-stamp { left: 820px; top: 380px; }
+.portrait .gb-list-win { left: 60px; top: 1090px; width: 960px; height: 620px; }
+</style>
 </head>
-<body>
+<body class="mail-page tint-lilac">
+<div class="stage" id="stage">
+  <section class="scene" aria-label="방명록">
+    <div class="mwin" aria-hidden="true"></div>
+    <div class="mwin-head" style="left:71px;top:40px;width:1778px;border-radius:66px 66px 0 0;position:absolute">
+      <img src="images/game/env-lilac.webp" alt="">
+      <h1>No.106 방명록<small>· 사랑은 넘쳐야 해!</small></h1>
+    </div>
+    <a class="mclose" href="index.html#album" aria-label="앨범으로 닫기"></a>
+    <div class="mbanner">
+      <h2>사랑은 넘쳐야 해!</h2>
+      <p>우편 접수증에 마음을 적어 보내주세요</p>
+      <i class="deco star" style="left:860px;top:6px"></i>
+      <i class="deco heart" style="left:940px;top:54px;animation-delay:-1.2s"></i>
+      <i class="deco dot" style="left:1020px;top:20px;animation-delay:-2s"></i>
+    </div>
 
-  <header class="nav">
-    <a class="logo" href="index.html">Jaehyun Day</a>
-    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
-  </header>
-
-  <main>
-    <!-- ===== 첫 부분: 가운데 '재현이 별' 둘레를 방명록이 공전해요 (js/guestbook.js 의 '궤도') =====
-         재현이 별을 누르면 별 속으로 빨려 들어가듯 확대되며 방명록 전체 보기로 넘어가요 -->
-    <section class="gb-hero" id="gb-hero">
-      <div class="gb-title">
-        <h1 class="glow gb-big">Leave a message <em>for Jaehyun</em></h1>
-        <p class="gb-lead">재현이 별 둘레를 <b id="gb-count-hero">0</b>개의 마음이 돌고 있어요</p>
-      </div>
-      <div class="gb-sky">
-        <div class="gb-orbit" id="gb-orbit" aria-hidden="true"></div>
-        <button class="jh-star" id="jh-star" aria-label="재현이 별을 눌러 방명록 모두 보기">
-          <!-- 재현이 별: 궤도의 작은 별들과 같은 '통통하고 살짝 비뚤어진 별'을 크게 -->
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs><radialGradient id="jh-g" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffe07a"/></radialGradient></defs>
-            <path d="M102 10 Q116 54 128 64 Q170 62 190 72 Q160 100 150 116 Q160 156 158 188 Q124 166 100 156 Q72 168 38 186 Q46 150 52 118 Q30 96 10 74 Q48 64 72 62 Q88 46 102 10Z" fill="url(#jh-g)" stroke="#fff8e6" stroke-width="3" stroke-linejoin="round"/>
-          </svg>
-          <span class="jh-name">명재현</span>
-          <span class="jh-tap">눌러서 모두 보기 ✦</span>
-        </button>
-      </div>
-      <!-- 이 알약 버튼을 누르면 버튼이 그대로 커져서 쓰기 창이 돼요 -->
-      <button class="gb-open btn warm" id="gb-open" type="button">✎ 축하 한마디 남기기</button>
-      <p class="gb-note">이름과 메시지만 적어주세요. 연락처 같은 개인정보는 적지 말아주세요.</p>
-    </section>
-
-    <!-- ===== 세부 내용: 방명록 전체 (재현이 별을 눌러야 보여요) ===== -->
-    <section class="gb-detail" id="gb-detail" hidden>
-      <div class="gb-detail-head">
-        <button class="btn" id="gb-back">← 재현이 별로 돌아가기</button>
-        <h2 class="glow"><b id="gb-total">0</b> <em>messages</em></h2>
-        <p class="status" id="gb-status-list"></p>
-      </div>
-      <div class="gb-wall" id="gb-list"></div>
-      <div class="gb-more-wrap"><button class="btn gb-more" id="gb-more" hidden>더 보기</button></div>
-    </section>
-  </main>
-
-  <!-- 쓰기 창 (평소엔 숨어 있다가 위 버튼을 누르면 열려요) -->
-  <dialog class="gb-sheet glass" id="gb-sheet">
-    <form class="gb-form" id="gb-form">
-      <div class="gb-sheet-top">
-        <p class="tiny">To. Jaehyun</p>
-        <button class="round" id="gb-close" type="button" aria-label="닫기">✕</button>
-      </div>
-      <label for="gb-name">NAME</label>
-      <input id="gb-name" maxlength="20" placeholder="닉네임 (20자까지)" autocomplete="off" required>
-      <label for="gb-msg">MESSAGE</label>
-      <textarea id="gb-msg" maxlength="300" placeholder="생일 축하 메시지 (300자까지)" required></textarea>
-      <!-- 글자 수 막대: 쓸수록 차오르고, 거의 다 차면 살구색 -->
-      <div class="gb-meter"><i id="gb-meter"></i></div>
-      <p class="count" id="gb-count">0 / 300</p>
-      <button class="gb-send btn warm" id="gb-submit" type="submit"><span class="label">별에 띄워 보내기</span><span class="plane" aria-hidden="true">✦</span></button>
-      <p class="status" id="gb-status" role="status"></p>
+    <form class="gb-form" id="gb-form" autocomplete="off">
+      <h3>우편 접수증</h3>
+      <label for="gb-name">보내는 사람</label>
+      <input id="gb-name" maxlength="20" placeholder="닉네임 (20자까지)">
+      <label for="gb-msg">재현이에게 한마디</label>
+      <textarea id="gb-msg" maxlength="300" placeholder="생일 축하해 재현아!"></textarea>
+      <div class="gb-row"><small id="gb-count">0 / 300</small>
+        <button class="jelly yellow gb-send" id="gb-send" type="submit"><span>접수</span></button></div>
+      <p class="gb-status" id="gb-status" role="status"></p>
     </form>
-  </dialog>
+    <div class="gb-stamp" id="gb-stamp" aria-hidden="true">접수<br>완료</div>
 
-  <footer class="footer">
-    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
-    <p>© 2026 JAEHYUN DAY</p>
-  </footer>
+    <div class="gb-list-win">
+      <div class="gb-list-head"><span>도착한 마음</span><span id="gb-total"></span></div>
+      <ul class="gb-list" id="gb-list"></ul>
+      <button class="pill-pink gb-more" id="gb-more" hidden><span>더 보기</span></button>
+    </div>
 
-  <!-- type="module": Firebase 도구를 불러오는 방식이라 꼭 필요해요 -->
-  <script type="module" src="js/guestbook.js"></script>
+    <a class="m-back mback" href="index.html#album"><span>앨범으로</span></a>
+  </section>
+</div>
+<script src="js/wave.js"></script>
+<script src="js/firebase-config.js"></script>
+<script type="module">
+/* ★ 숫자 설정 */
+const PAGE_SIZE = 30;      // 한 번에 불러오는 글 수 (적을수록 Firebase 무료 한도를 아껴요)
+const NAME_MAX = 20, MSG_MAX = 300;
+const WAIT_SECONDS = 30;   // 연속 글쓰기 막기
+const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
+
+const $ = (id) => document.getElementById(id);
+function fit() {
+  const portrait = innerWidth / innerHeight < 0.8;
+  document.body.classList.toggle('portrait', portrait);
+  const s = Math.min(innerWidth / (portrait ? 1080 : 1920), innerHeight / (portrait ? 1920 : 1080));
+  document.documentElement.style.setProperty('--s', s);
+}
+addEventListener('resize', fit); fit();
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) window.waveTo('index.html#album'); });
+
+const list = $('gb-list'), status = $('gb-status'), more = $('gb-more');
+const say = (t) => { status.textContent = t; };
+$('gb-msg').addEventListener('input', () => { $('gb-count').textContent = $('gb-msg').value.length + ' / ' + MSG_MAX; });
+
+function add(d, top) {
+  const li = document.createElement('li');
+  const b = document.createElement('b'); b.textContent = 'From. ' + (d.name || '원도어');
+  const p = document.createElement('p'); p.textContent = d.message || '';
+  li.append(b, p);
+  top ? list.prepend(li) : list.appendChild(li);
+}
+function stamp() { const s = $('gb-stamp'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
+
+const cfg = window.FIREBASE_CONFIG || {};
+if (!cfg.apiKey || cfg.apiKey.startsWith('YOUR')) {
+  say('아직 Firebase 연결 전이에요. js/firebase-config.js 를 채워주세요.');
+  [{ name: '예시 원도어', message: '재현아 생일 축하해!' }, { name: '미리보기', message: 'Firebase를 연결하면 진짜 글이 여기에 쌓여요.' }].forEach((d) => add(d));
+  $('gb-form').addEventListener('submit', (e) => { e.preventDefault(); stamp(); say('미리보기라 저장되지는 않아요.'); });
+} else {
+  const { initializeApp } = await import(FIREBASE + 'firebase-app.js');
+  const fs = await import(FIREBASE + 'firebase-firestore.js');
+  const db = fs.getFirestore(initializeApp(cfg));
+  const col = fs.collection(db, 'guestbook');
+  let lastDoc = null;
+  async function loadMore() {
+    more.disabled = true;
+    const parts = [col, fs.orderBy('createdAt', 'desc'), fs.limit(PAGE_SIZE)];
+    if (lastDoc) parts.splice(2, 0, fs.startAfter(lastDoc));
+    const snap = await fs.getDocs(fs.query(...parts));
+    snap.forEach((doc) => add(doc.data(), false));
+    if (snap.docs.length) lastDoc = snap.docs[snap.docs.length - 1];
+    more.hidden = snap.docs.length < PAGE_SIZE; more.disabled = false;
+    if (!list.children.length) say('첫 번째 마음을 남겨주세요!');
+  }
+  more.addEventListener('click', loadMore);
+  $('gb-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('gb-name').value.trim(), message = $('gb-msg').value.trim();
+    if (!name || !message) return say('보내는 사람과 한마디를 모두 적어주세요.');
+    if (name.length > NAME_MAX || message.length > MSG_MAX) return say('글자 수를 넘었어요.');
+    let last = 0; try { last = Number(localStorage.getItem('gb-last')) || 0; } catch (err) {}
+    const wait = Math.ceil((last + WAIT_SECONDS * 1000 - Date.now()) / 1000);
+    if (wait > 0) return say(wait + '초 뒤에 다시 남길 수 있어요.');
+    $('gb-send').disabled = true; say('보내는 중…');
+    try {
+      await fs.addDoc(col, { name, message, createdAt: fs.serverTimestamp() });
+      stamp(); add({ name, message }, true); list.scrollTop = 0;
+      $('gb-form').reset(); $('gb-count').textContent = '0 / ' + MSG_MAX;
+      try { localStorage.setItem('gb-last', String(Date.now())); } catch (err) {}
+      say('접수 완료! 재현이에게 배달할게요.');
+    } catch (err) { console.error(err); say('저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
+    $('gb-send').disabled = false;
+  });
+  loadMore().catch((err) => { console.error(err); say('글을 불러오지 못했어요. 새로고침해 주세요.'); });
+}
+</script>
 </body>
 </html>

@@ -66,6 +66,15 @@ function onSlice(slice, item) {
   starBurst(r.left + r.width / 2, r.top + r.height / 2, { count: 8, spread: 0.5, size: 10 });
 }
 
+// 케이크 바깥(배경)을 누르거나 Esc 를 누르면 열린 단이 다시 닫혀요
+function closeSlice() {
+  if (!openSlice) return;
+  openSlice.classList.remove('open');
+  openSlice = null;
+}
+document.addEventListener('click', e => { if (openSlice && !e.target.closest('.slice')) closeSlice(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openSlice) closeSlice(); });
+
 // 선물 상자가 열리며 그림이 튀어나오고 → 그 자리로 줌인
 function unwrap(slice, item) {
   slice.classList.add('unwrap');

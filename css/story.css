@@ -1,0 +1,138 @@
+/* =========================================================
+   입덕 계기 · "네가 좋아!"  (LP + 턴테이블 + 플레이리스트)
+   1920 × 1080 시안 기준 px. game.css 의 버튼·글꼴을 같이 써요.
+   ========================================================= */
+body.story-page {
+  background: linear-gradient(180deg, #b3fff0 0%, #d9fff8 55%, #ffffff 100%);
+}
+.story { --mint: #b3fff0; --sky: #3db5f5; --navy: #2a5a8c; }
+
+/* ---------- LP ---------- */
+.disc { left: -540px; top: 0; width: 1080px; height: 1080px; border-radius: 50%;
+  border: 5px solid var(--sky);
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0 9px, rgba(255,255,255,.18) 9px 10px),
+    radial-gradient(circle at 50% 50%, #8ef0ff 0%, #93eeff 45%, #a9f1ff 75%, #c4f6ff 100%);
+  box-shadow: inset 0 0 40px rgba(61,181,245,.35); }
+.disc-spin { position: absolute; inset: 0; border-radius: 50%; }
+.disc-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.disc-ring text { font-family: var(--font-ko); font-weight: 700; font-size: 44px; fill: #ffffff; letter-spacing: 3px; }
+.disc-sticker { position: absolute; font-size: 70px; line-height: 1; color: #fff; text-shadow: 0 0 0 #fff; font-weight: 700; }
+.disc-sticker.s1 { left: 820px; top: 380px; color: #ff9ec8; }
+.disc-sticker.s2 { left: 760px; top: 700px; color: #fff26a; -webkit-text-stroke: 3px #f2c400; }
+.disc-sticker.s3 { left: 640px; top: 170px; color: #ff9ec8; }
+.disc-gloss { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse 40% 26% at 66% 18%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%); }
+.disc-hole { position: absolute; left: 380px; top: 380px; width: 320px; height: 320px; border-radius: 50%;
+  background: #fff; border: 5px solid var(--sky); display: flex; align-items: center; justify-content: flex-end; padding-right: 34px; }
+.disc-hole span { font-family: var(--font-en); font-size: 44px; color: var(--sky); }
+.playing .disc-spin { animation: spin 6s linear infinite; }
+
+/* ---------- 바늘 ---------- */
+.arm { left: 600px; top: 110px; width: 80px; height: 640px; transform-origin: 40px 40px;
+  transform: rotate(0deg); transition: transform .6s cubic-bezier(.3,1.4,.5,1); pointer-events: none; }
+.playing .arm { transform: rotate(18deg); }
+.arm i { position: absolute; display: block; }
+.arm-base { left: 0; top: 0; width: 80px; height: 80px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffffff 0 22%, #b9e9ff 23% 60%, #6cc6f5 61%); border: 4px solid var(--sky); }
+.arm-stick { left: 34px; top: 40px; width: 12px; height: 520px; border-radius: 6px;
+  background: linear-gradient(90deg, #e9f7ff, #9fd8f5); border: 2px solid #7fc6ec; }
+.arm-head { left: 14px; top: 540px; width: 52px; height: 84px; border-radius: 12px;
+  background: linear-gradient(180deg, #fff58a, #ffd93a); border: 3px solid #f2b800; }
+
+.notes { left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
+.note { position: absolute; font-size: 54px; color: #ff8fbe; -webkit-text-stroke: 2px #fff; paint-order: stroke fill;
+  animation: rise 2.6s ease-out forwards; }
+
+/* ---------- 제목 ---------- */
+.s-title { left: 1010px; top: 22px; margin: 0; font-family: var(--font-ko); font-weight: 700; font-size: 150px; line-height: 1;
+  color: #fff; -webkit-text-stroke: 8px var(--sky); paint-order: stroke fill; animation: bob 4s ease-in-out infinite; }
+.s-sub { left: 1014px; top: 168px; margin: 0; font-family: var(--font-ko); font-weight: 400; font-size: 60px; line-height: 1;
+  color: #fff; -webkit-text-stroke: 5px #7fd3f7; paint-order: stroke fill; white-space: nowrap; }
+.s-sub span { font-size: 44px; }
+
+/* ---------- 분류 버튼 ---------- */
+.chips { left: 800px; top: 254px; width: 1080px; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.chip { height: 54px; padding: 6px 20px 0; border: 0; border-radius: 99px;
+  background: url("../images/game/btn-green.webp") center / 100% 100% no-repeat;
+  font-family: var(--font-ko); font-weight: 700; font-size: 36px; line-height: 1; color: #fff;
+  -webkit-text-stroke: 3px #2fa84a; paint-order: stroke fill;
+  transition: transform .15s cubic-bezier(.3,1.6,.5,1); }
+.chip:hover { transform: translateY(-3px); background-image: url("../images/game/btn-green-hover.webp"); }
+.chip:active { transform: scale(.94); }
+.chip[aria-selected="true"] { background-image: url("../images/game/btn-yellow-hover.webp"); -webkit-text-stroke-color: #e0a400; }
+.chip:focus-visible { outline: 4px solid #4a8fe0; outline-offset: 3px; }
+
+/* ---------- 창 (분홍 머리줄 + 크림 몸통, 메인·설명서와 같은 틀) ---------- */
+.win { background: #fffef6; border: 4px solid #f7b4d2; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 6px 0 rgba(247,180,210,.45); display: flex; flex-direction: column; }
+.win-head { flex: 0 0 auto; height: 56px; padding: 6px 26px 0; display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(180deg, #ffe6f0, #fcc6dc); border-bottom: 3px solid #f8aecd;
+  font-family: var(--font-ko); font-weight: 700; font-size: 38px; color: #c23b86; }
+
+.now { left: 800px; top: 392px; width: 1080px; height: 400px; }
+.now-body { flex: 1 1 auto; overflow-y: auto; padding: 14px 32px 4px; font-family: var(--font-ko); }
+.now-body.pop { animation: pop .3s cubic-bezier(.3,1.6,.5,1); }
+.now-genre { display: inline-block; vertical-align: middle; margin: 0 14px 0 0; padding: 4px 16px 0; border-radius: 99px; background: #e0f8ff; border: 2px solid #9fdcf7;
+  font-size: 32px; line-height: 1.1; color: var(--navy); font-weight: 700; }
+.now-name { display: inline; vertical-align: middle; margin: 0; font-size: 58px; line-height: 1; font-weight: 700; color: #e2558d; }
+.now-story { margin: 6px 0 8px; font-size: 42px; line-height: 1.05; color: #82657c; white-space: pre-line; }
+.now-bar { flex: 0 0 auto; height: 10px; margin: 0 32px; border-radius: 5px; background: #e5f4fb; overflow: hidden; }
+.now-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7fd3f7, #3db5f5); }
+.now-ctrl { flex: 0 0 auto; display: flex; align-items: center; gap: 14px; padding: 10px 28px 14px; }
+.round-ctl { width: 66px; height: 66px; border: 0; border-radius: 50%; padding: 0;
+  background: url("../images/game/btn-round.webp") center / 100% 100% no-repeat;
+  font-size: 28px; color: #c23b86; transition: transform .15s cubic-bezier(.3,1.6,.5,1); }
+.round-ctl:hover { transform: scale(1.08); } .round-ctl:active { transform: scale(.9); }
+.now-ctrl .play { position: static; width: 300px; height: 64px; }
+.now-ctrl .play span { font-size: 54px; padding-top: 6px; }
+.now-ctrl .shuffle { position: static; width: 280px; height: 64px; margin-left: auto; }
+.now-ctrl .shuffle span { font-size: 40px; }
+
+/* ---------- 플레이리스트 ---------- */
+.list { left: 800px; top: 806px; width: 1080px; height: 244px; }
+.tracks { flex: 1 1 auto; overflow-y: auto; margin: 0; padding: 6px 14px; list-style: none; font-family: var(--font-ko); }
+.tracks li { }
+.track { width: 100%; display: grid; grid-template-columns: 70px 56px 230px minmax(0,1fr) 70px; align-items: center; gap: 12px;
+  padding: 6px 12px 2px; border: 0; border-radius: 16px; background: transparent; text-align: left;
+  font-family: var(--font-ko); transition: transform .12s, background .12s; }
+.track:hover { background: #fff3b0; transform: translateX(6px); }
+.track.on { background: #ffe0ee; }
+.track:focus-visible { outline: 3px solid #4a8fe0; }
+.t-no { font-family: var(--font-ko); font-weight: 700; font-size: 34px; color: #9fb7c9; }
+.track.on .t-no { color: #e2558d; }
+.t-dot { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: #e0f8ff; border: 2px solid #9fdcf7; font-size: 26px; color: var(--navy); font-weight: 700; padding-top: 4px; }
+.track.on .t-dot { background: #fff26a; border-color: #f2c400; animation: spin 3s linear infinite; }
+.t-name { font-size: 40px; font-weight: 700; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+.t-snip { font-size: 36px; color: #8a7a70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+.t-time { font-family: var(--font-ko); font-size: 32px; color: #9fb7c9; text-align: right; }
+
+/* ---------- 나가기 ---------- */
+.s-back { left: 40px; top: 972px; text-decoration: none; }
+.s-close { left: 1834px; top: 20px; width: 66px; height: 67px; border-radius: 50%;
+  background: url("../images/game/btn-close.webp") center / 100% 100% no-repeat; transition: transform .15s; }
+.s-close:hover { transform: rotate(8deg) scale(1.06); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { 0% { transform: translate(0,0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -320px) scale(1.1) rotate(var(--rot)); opacity: 0; } }
+
+/* 재생 / 멈춤 아이콘은 글자 대신 도형으로 그려요 (글꼴 따라 커지지 않게) */
+.now-ctrl .play { gap: 14px; }
+.play .ic { display: block; width: 0; height: 0; margin-top: 2px;
+  border-left: 26px solid #7fb6e6; border-top: 16px solid transparent; border-bottom: 16px solid transparent;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+.playing .play .ic { width: 24px; height: 30px; border: 0; border-left: 8px solid #7fb6e6; border-right: 8px solid #7fb6e6; }
+
+/* LP가 도는 게 보이도록: 결 사이로 지나가는 빛줄기 + 구멍 둘레 색 띠 (글자 없음) */
+.disc-spin i { position: absolute; display: block; border-radius: 50%; }
+.disc-shine { inset: 0;
+  background: repeating-conic-gradient(from 0deg,
+    rgba(255,255,255,0) 0deg, rgba(255,255,255,.6) 10deg, rgba(255,255,255,0) 22deg, rgba(255,255,255,0) 60deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 175px, #000 176px 520px, transparent 521px);
+          mask: radial-gradient(circle, transparent 0 175px, #000 176px 520px, transparent 521px); }
+.disc-label { left: 320px; top: 320px; width: 440px; height: 440px;
+  background: conic-gradient(#ffb6d5 0 90deg, #fff6a6 90deg 180deg, #b9f3c9 180deg 270deg, #c9d6ff 270deg 360deg);
+  border: 4px solid #3db5f5; }
+.disc-mark { left: 812px; top: 524px; width: 32px; height: 32px; background: #fff; border: 4px solid #3db5f5; }
+.playing .disc-spin { animation: spin 3.2s linear infinite; }

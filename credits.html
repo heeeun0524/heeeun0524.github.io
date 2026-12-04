@@ -1,56 +1,139 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CREDITS — JAEHYUN DAY</title>
-  <link rel="icon" href="images/favicon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/common.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크레딧 · JAEHYUN DAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/mail.css">
+<link rel="stylesheet" href="css/portrait.css">
+<style>
+/* ===== 크레딧: 우체통 투입구에서 카드가 쓱 빠져나와요 (모두 코드로 그림) ===== */
+body.credit-page { --tint: #ff8fb8; --tint-soft: #ffe0ec; --tint-deep: #d9558a; }
+.box { left: 300px; top: 70px; width: 560px; height: 940px; }
+.box .body { position: absolute; inset: 0; border-radius: 280px 280px 30px 30px;
+  background: linear-gradient(90deg, #ff8fb2 0%, #ffaac6 30%, #ff9cbc 70%, #f27aa3 100%);
+  border: 6px solid #e8689a; box-shadow: inset 0 -14px 0 rgba(200,60,110,.15), 0 12px 0 #f3b6cd; }
+.box .icon { position: absolute; left: 230px; top: 90px; width: 100px; height: 70px; border: 6px solid #fff6fa; border-radius: 6px; }
+.box .icon::before, .box .icon::after { content: ""; position: absolute; top: 4px; width: 62px; height: 6px; background: #fff6fa; }
+.box .icon::before { left: -4px; transform: rotate(30deg); transform-origin: 0 0; }
+.box .icon::after { right: -4px; transform: rotate(-30deg); transform-origin: 100% 0; }
+.box .flap { position: absolute; left: 60px; top: 200px; width: 440px; height: 100px; border-radius: 10px;
+  background: linear-gradient(180deg, #ffb3cc, #ff8fb2); border: 5px solid #e8689a; box-shadow: 0 8px 0 rgba(200,60,110,.25); }
+.box .post { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: var(--font-ko); font-weight: 700;
+  font-size: 96px; line-height: 1; letter-spacing: 12px; color: #fff6fa; }
+.box .door { position: absolute; left: 70px; right: 70px; top: 440px; bottom: 50px; border-radius: 12px; border: 6px solid #e8689a;
+  background: linear-gradient(180deg, #ffa5c2, #ff93b6); }
+.box .key { position: absolute; left: 50%; top: 90px; width: 30px; height: 46px; margin-left: -15px; border-radius: 15px 15px 6px 6px; background: #fff6fa; }
+.box .key::after { content: ""; position: absolute; left: 11px; top: 14px; width: 8px; height: 20px; border-radius: 4px; background: #e8689a; }
+/* 투입구 아래로 카드가 나오는 '창문' */
+.slot { left: 380px; top: 268px; width: 400px; height: 760px; overflow: hidden; pointer-events: none; }
+.card { position: absolute; left: 20px; top: 0; width: 360px; max-height: 720px; padding: 40px 32px 34px; border-radius: 6px;
+  background: #fffdf4; box-shadow: 0 6px 18px rgba(200,90,140,.25); font-family: var(--font-ko); color: var(--ink, #82657c); text-align: center;
+  transform: translateY(-105%); pointer-events: auto; overflow-y: auto; word-break: keep-all; }
+.card.out { animation: pull 1.6s cubic-bezier(.45,.05,.3,1) forwards; }
+.card.gone { animation: drop .5s ease-in forwards; }
+.card .en { margin: 0; font-size: 48px; line-height: 1; font-weight: 700; color: #e2558d; }
+.card .ko { margin: 6px 0 0; font-size: 34px; line-height: 1; color: #b0849c; }
+.card hr { border: 0; border-top: 3px dashed #f6b6cf; margin: 20px 10px; }
+.card .names { margin: 0; padding: 0; list-style: none; font-size: 40px; line-height: 1.15; }
+.card .names.many { font-size: 32px; columns: 2; column-gap: 16px; text-align: left; }
+.card .msg { margin: 16px 0 0; font-size: 38px; color: #e2558d; }
+.card .no { position: absolute; right: 14px; top: 10px; font-size: 28px; color: #f0a8c4; }
+@keyframes pull { 0% { transform: translateY(-105%); } 70% { transform: translateY(4%); } 85% { transform: translateY(-1.5%); } 100% { transform: translateY(0); } }
+@keyframes drop { to { transform: translateY(120%) rotate(6deg); opacity: 0; } }
+/* 오른쪽 */
+.c-title { left: 1000px; top: 170px; margin: 0; font-family: var(--font-ko); font-weight: 700; font-size: 150px; line-height: 1;
+  color: #fff; -webkit-text-stroke: 9px #ff8fb8; paint-order: stroke fill; animation: bob 4s ease-in-out infinite; }
+.c-sub { left: 1008px; top: 320px; margin: 0; font-family: var(--font-ko); font-size: 56px; color: #d9558a; }
+.c-count { left: 1008px; top: 420px; margin: 0; font-family: var(--font-ko); font-size: 48px; color: #b0849c; }
+.c-next { left: 1000px; top: 520px; width: 520px; height: 110px; }
+.c-next span { font-size: 70px; }
+.c-again { left: 1000px; top: 660px; width: 380px; height: 84px; }
+.c-again span { font-size: 50px; }
+.mback { left: 1000px; top: 900px; text-decoration: none; }
+.portrait .box { left: 260px; top: 300px; transform: scale(.75); transform-origin: 50% 0; }
+.portrait .slot { left: 290px; top: 460px; transform: scale(.75); transform-origin: 50% 0; }
+.portrait .c-title { left: 60px; top: 60px; font-size: 120px; }
+.portrait .c-sub { left: 64px; top: 190px; font-size: 50px; }
+.portrait .c-count { display: none; }
+.portrait .c-next { left: 60px; top: 1560px; width: 560px; }
+.portrait .c-again { left: 660px; top: 1572px; width: 360px; }
+.portrait .mback { left: 60px; top: 1740px; }
+.portrait .mclose { left: 966px; top: 40px; }
+</style>
 </head>
-<body class="deep-sky">
+<body class="mail-page credit-page">
+<div class="stage" id="stage">
+  <section class="scene" aria-label="크레딧">
+    <div class="box" aria-hidden="true">
+      <div class="body"></div><i class="icon"></i><div class="flap"></div>
+      <div class="post">POST</div>
+      <div class="door"><i class="key"></i></div>
+    </div>
+    <div class="slot" id="slot"></div>
 
-  <header class="nav">
-    <a class="logo" href="index.html">Jaehyun Day</a>
-    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
-  </header>
+    <h1 class="c-title">Thanks to</h1>
+    <p class="c-sub">함께 만든 사람들</p>
+    <p class="c-count" id="c-count"></p>
+    <button class="jelly yellow c-next" id="c-next"><span>다음 카드 ▼</span></button>
+    <button class="pill-pink c-again" id="c-again"><span>처음부터</span></button>
+    <a class="m-back mback" href="index.html#album"><span>앨범으로</span></a>
+    <a class="mclose" href="index.html#album" aria-label="앨범으로 닫기"></a>
+  </section>
+</div>
+<script src="js/wave.js"></script>
+<script src="data/credits.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  function fit() {
+    const portrait = innerWidth / innerHeight < 0.8;
+    document.body.classList.toggle('portrait', portrait);
+    const s = Math.min(innerWidth / (portrait ? 1080 : 1920), innerHeight / (portrait ? 1920 : 1080));
+    document.documentElement.style.setProperty('--s', s);
+  }
+  addEventListener('resize', fit); fit();
 
-  <main>
-    <!-- ===== 크레딧: 사수자리 별이 왼쪽부터 하나씩 반짝이며 섹션별 이름이 나와요 (js/credits.js) ===== -->
-    <section class="recap">
-      <div class="recap-head">
-        <p class="tiny" id="rc-tiny">Thanks to</p>
-        <h1 class="rc-title" id="rc-title">Recap</h1>
-        <p class="recap-sub">재현이의 별자리, 사수자리 ✦ 별 하나에 고마운 이름들이 한 무리씩</p>
-      </div>
-      <div class="sky-wrap">
-        <svg class="constellation" id="constellation" viewBox="0 0 100 64" aria-label="사수자리 별자리"></svg>
-        <!-- 별이 반짝이면 위에서 아래로 자라나는 유리 창 -->
-        <div class="credit-card glass" id="credit-card" hidden>
-          <p class="cc-star" id="cc-star"></p>
-          <h2 id="cc-title"></h2>
-          <p class="cc-ko" id="cc-ko"></p>
-          <div class="cc-names" id="cc-names"></div>
-          <p class="cc-msg" id="cc-msg"></p>
-        </div>
-      </div>
-      <div class="recap-ctrl">
-        <button class="round" id="rc-prev" aria-label="이전 별">←</button>
-        <button class="round" id="rc-play" aria-label="멈춤">❚❚</button>
-        <button class="round" id="rc-next" aria-label="다음 별">→</button>
-        <button class="btn" id="rc-replay" hidden>✦ 처음부터 다시</button>
-      </div>
-    </section>
-  </main>
+  const S = CREDITS.sections;
+  const slot = $('slot');
+  let k = -1, busy = false;
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
-  <footer class="footer">
-    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
-    <p>© 2026 JAEHYUN DAY</p>
-  </footer>
-
-  <script src="data/credits.js"></script>
-  <script src="js/credits.js"></script>
+  function card(sec, i) {
+    const c = el('article', 'card');
+    c.append(el('span', 'no', `${i + 1} / ${S.length}`), el('p', 'en', sec.title), el('p', 'ko', sec.ko), el('hr'));
+    const list = sec.names === 'FORM' ? CREDITS.form : sec.names;
+    const ul = el('ul', 'names' + (list.length > 8 ? ' many' : ''));
+    list.forEach((n) => ul.appendChild(el('li', '', n)));
+    c.appendChild(ul);
+    if (sec.message) c.appendChild(el('p', 'msg', sec.message));
+    return c;
+  }
+  function next() {
+    if (busy) return;
+    busy = true;
+    const old = slot.querySelector('.card');
+    if (old) { old.classList.add('gone'); setTimeout(() => old.remove(), 500); }
+    k = (k + 1) % S.length;
+    setTimeout(() => {
+      const c = card(S[k], k); slot.appendChild(c);
+      requestAnimationFrame(() => c.classList.add('out'));
+      $('c-count').textContent = `${k + 1}번째 카드 · 모두 ${S.length}장`;
+      setTimeout(() => { busy = false; }, 900);
+    }, old ? 350 : 0);
+  }
+  $('c-next').addEventListener('click', next);
+  $('c-again').addEventListener('click', () => { k = -1; next(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') window.waveTo ? window.waveTo('index.html#album') : (location.href = 'index.html#album');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+  });
+  setTimeout(next, 700);
+})();
+</script>
 </body>
 </html>

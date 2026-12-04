@@ -1,0 +1,110 @@
+/* =========================================================
+   세로 화면 (휴대폰 세로) 배치
+   화면이 세로로 길면 js 가 <body> 에 .portrait 를 붙이고, 무대를 1080 × 1920 으로 바꿔요.
+   아래 숫자는 모두 1080 × 1920 기준 px 이에요. 가로 화면 배치는 그대로예요.
+   ========================================================= */
+.portrait .stage { width: 1080px; height: 1920px; }
+.m-pwin, .a-panel { display: none; }
+
+/* ---------- 메인 ---------- */
+.portrait .t-logo { left: -247px; top: 330px; width: 1536px; height: 864px; }
+.portrait .t-start  { left: 140px; top: 1300px; width: 800px; height: 130px; }
+.portrait .t-manual { left: 140px; top: 1480px; width: 800px; height: 130px; }
+.portrait .t-start span, .portrait .t-manual span { font-size: 110px; }
+.portrait .t-hint { top: 1700px; width: 1080px; font-size: 52px; }
+
+/* ---------- 설명서 ---------- */
+.portrait .m-win, .portrait .m-bubble, .portrait .m-dot { display: none; }
+.portrait .m-pwin { display: block; left: 30px; top: 40px; width: 1020px; height: 1840px; border: 4px solid #f7a9d0; border-radius: 60px;
+  background: #fffef6; overflow: hidden; }
+.portrait .m-pwin i { position: absolute; left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(180deg, #ffe4ec, #ffb9d8); border-bottom: 3px solid #f9a3c9; }
+.portrait .m-close { left: 940px; top: 72px; width: 80px; height: 81px; }
+.portrait .m-avatar { left: 80px; top: 220px; width: 220px; height: 221px; }
+.portrait .m-text { left: 80px; top: 500px; width: 920px; padding: 50px 46px; background: #fff; border-radius: 50px;
+  box-shadow: 0 0 0 4px #ececf6, 0 10px 24px rgba(160,150,190,.25); }
+.portrait .m-text .step { font-size: 60px; line-height: 58px; }
+.portrait .m-text .sub { font-size: 48px; line-height: 48px; padding-left: 20px; }
+.portrait .m-text li { padding-left: 64px; margin-bottom: 26px; }
+.portrait .m-back { left: 276px; top: 1690px; width: 528px; height: 95px; }
+.portrait .m-back span { font-size: 70px; }
+
+/* ---------- 앨범 ---------- */
+.portrait .a-bg { left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.portrait .a-book, .portrait .a-flip, .portrait .a-preview, .portrait .a-left-note { display: none; }
+.portrait .a-panel { display: block; left: 40px; top: 170px; width: 1000px; height: 1080px; border-radius: 48px;
+  background: #fffdf0; border: 22px solid #b5f1d4; box-shadow: 0 0 0 4px #9edcbd; }
+.portrait .a-letters li { width: 380px; }
+.portrait .a-letters li:nth-child(1) { left: 130px !important; top: 250px !important; }
+.portrait .a-letters li:nth-child(2) { left: 590px !important; top: 250px !important; }
+.portrait .a-letters li:nth-child(3) { left: 130px !important; top: 570px !important; }
+.portrait .a-letters li:nth-child(4) { left: 590px !important; top: 570px !important; }
+.portrait .a-letters li:nth-child(5) { left: 130px !important; top: 890px !important; }
+.portrait .a-letters li:nth-child(6) { left: 590px !important; top: 890px !important; }
+.portrait .letter img { width: 320px; height: auto; }
+.portrait .letter .row { width: 320px; }
+.portrait .letter .name { font-size: 56px; }
+.portrait .letter .ago { display: none; }
+.portrait .letter .sub { font-size: 48px; }
+.portrait .a-info { left: 60px; top: 1290px; width: 960px; height: 300px; padding: 40px 60px; }
+.portrait .info-title { font-size: 66px; }
+.portrait .info-text { font-size: 50px; }
+.portrait .a-go { left: 60px; top: 1630px; width: 460px; height: 102px; }
+.portrait .a-credits { left: 560px; top: 1630px; width: 460px; height: 102px; }
+.portrait .a-go span, .portrait .a-credits span { font-size: 54px; }
+.portrait .a-home { left: 950px; top: 40px; width: 100px; height: 100px; }
+.portrait .a-letters li .badge { display: none; }
+
+/* ---------- 입덕 계기 (LP) ---------- */
+.portrait .disc { left: 140px; top: -400px; width: 800px; height: 800px; }
+.portrait .disc-hole { left: 280px; top: 280px; width: 240px; height: 240px; }
+.portrait .disc-label { left: 230px !important; top: 230px !important; width: 340px !important; height: 340px !important; }
+.portrait .disc-mark { left: 600px !important; top: 384px !important; }
+.portrait .arm, .portrait .notes { display: none; }
+.portrait .s-title { left: 60px; top: 430px; font-size: 140px; }
+.portrait .s-sub { left: 64px; top: 570px; font-size: 62px; }
+.portrait .chips { left: 40px; top: 660px; width: 1000px; }
+.portrait .chip { height: 66px; font-size: 44px; }
+.portrait .now { left: 40px; top: 830px; width: 1000px; height: 560px; }
+.portrait .now-story { font-size: 48px; }
+.portrait .now-ctrl { flex-wrap: wrap; }
+.portrait .list { left: 40px; top: 1410px; width: 1000px; height: 380px; }
+.portrait .track { grid-template-columns: 60px 52px minmax(0,1fr) 70px; }
+.portrait .t-snip { display: none; }
+.portrait .t-name { font-size: 48px; }
+.portrait .s-back { left: 326px; top: 1810px; }
+.portrait .s-close { left: 974px; top: 24px; width: 80px; height: 81px; }
+
+/* ---------- 편지 페이지 4개 ---------- */
+.portrait .mwin { left: 20px; top: 20px; width: 1040px; height: 1880px; border-radius: 60px; }
+.portrait .mwin-head { left: 24px !important; top: 24px !important; width: 1032px !important; border-radius: 56px 56px 0 0 !important; padding: 0 36px; }
+.portrait .mwin-head h1 { font-size: 56px; }
+.portrait .mwin-head h1 small { display: none; }
+.portrait .mclose { left: 966px; top: 40px; width: 78px; height: 79px; }
+.portrait .mbanner { left: 60px; top: 160px; width: 960px; }
+.portrait .mbanner h2 { font-size: 92px; }
+.portrait .mbanner p { top: 96px; font-size: 48px; }
+.portrait .mbanner .deco:nth-child(n+6) { display: none; }
+.portrait .mrandom { left: 620px; top: 300px; width: 400px; height: 86px; }
+.portrait .mrandom span { font-size: 60px; }
+.portrait .mtabs { left: 60px; top: 410px; width: 960px; flex-wrap: wrap; }
+.portrait .mtabs { gap: 10px; }
+.portrait .mtab { height: 62px; padding: 6px 22px 0; font-size: 40px; }
+.portrait .mgrid { left: 60px !important; top: 410px; width: 960px !important; height: 1300px; grid-template-columns: repeat(2, minmax(0,1fr)) !important; grid-auto-rows: minmax(0,1fr); grid-template-rows: none !important; }
+.portrait .mgrid.has-tabs { top: 500px; height: 1210px; }
+.portrait .mgrid.env { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+.portrait .pc .txt, .portrait .bc .txt { font-size: 46px; }
+.portrait .st .txt { font-size: 48px; }
+.portrait .ev .name { font-size: 44px; }
+.portrait .mback { left: 60px; top: 1760px; }
+.portrait .mpager { left: 560px; top: 1756px; width: 460px; }
+.portrait .mcount { display: none; }
+.portrait .cake-wrap { left: 280px; top: 400px; transform: scale(.62); transform-origin: 50% 0; }
+.portrait .mgrid.cards { top: 790px; height: 920px; }
+
+/* 팝업 */
+.portrait .mpop-box, .portrait .mpop-box.wide { width: 960px; max-height: 1700px; }
+.portrait .paper { max-height: 1311px; padding: 57px 50px; }
+.portrait .paper .body { font-size: 50px; }
+.portrait .why { grid-template-columns: minmax(0,1fr); height: auto; gap: 24px; }
+.portrait .why .st { height: 620px; }
+.portrait .why .paper { height: 700px; }

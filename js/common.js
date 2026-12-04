@@ -24,7 +24,7 @@ const LEFT_COUNT = 4;              // ★ 가운데 아이콘 왼쪽에 둘 메�
 const OPEN_AT = new Date('2026-12-04T00:00:00+09:00');
 
 // ★ 사이트 전체에서 쓰는 별 색 (따뜻한 노랑·초록이 주인공, 살구·크림은 조연)
-const STAR_COLORS = ['#ffe07a', '#fff4d6', '#b9e86a', '#8fc7ff', '#5fd6ff', '#9d86ff', '#b9a6ff', '#ffc38a', '#9ff0d4', '#ffffff'];   // ★ 색종이 별 색 (일러스트처럼 알록달록, 빨강·분홍은 빼요)
+const STAR_COLORS = ['#ffe07a', '#fff4d6', '#ffffff', '#cfe3ff', '#9fe3c8', '#7fd6b4', '#a9c8ff', '#ffc38a', '#fff4d6', '#ffe07a'];   // ★ 별 색: 크림·흰색·얼음 파랑·민트 + 따뜻한 노랑·살구
 
 // 움직임 줄이기 설정을 켠 사람인지 (켰으면 큰 움직임을 생략해요)
 const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,6 +46,7 @@ if (locked) document.documentElement.classList.add('locked');
 
 // 홈 시작 화면을 이번 방문에서 이미 봤으면 처음부터 숨김 (깜빡임 방지)
 try { if (sessionStorage.getItem('introSeen') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}
+try { if (sessionStorage.getItem('titleSeen') === '1' || location.hash === '#hub') document.documentElement.classList.add('title-seen'); } catch (e) {}
 try { if (sessionStorage.getItem('lightsOn') === '1') document.documentElement.classList.add('lights-seen'); } catch (e) {}
 // 전환 효과로 들어온 페이지면, 내용이 그려지기 전부터 밤하늘 막으로 덮어두기 (깜빡임 방지)
 let arriving = '';
@@ -55,10 +56,12 @@ if (arriving && !CALM) document.documentElement.classList.add('warp-in');
 document.addEventListener('DOMContentLoaded', () => {
   buildMenu();
   setupWarp();
+  setupPadBar();
   setupSky();
   setupCrayon();
   decorateHeads();
   setupGlitterCursor();
+  setupKnit();
   setupKinetic();
   setupChubbyStars();
   setupStars();
@@ -82,48 +85,37 @@ function daysLeft(ms) {                   // 생일까지 남은 날 수 (한국
 
 function showGate() {
   const gate = document.createElement('div');
-  gate.className = 'gate';
-  // ★ 단순한 카운트다운: 가운데 큰 'D-8' 한 줄 + 얇은 금색 원 + 반짝이는 별 하나 + 시계 한 줄
+  gate.className = 'gate gate-simple';
+  // ★ 단순한 카운트다운: 큰 제목 + 숫자 카드 (일 : 시 : 분 : 초) + 아래로 흐르는 글자 띠
+  //   글자는 아래 GATE 에서 바꿔요
+  const GATE = { top: 'JAEHYUN DAY', title: "UNTIL JAEHYUN'S BIRTHDAY", sub: '2026. 12. 04 · 0시에 문이 열려요', band: 'HAPPY JAEHYUN DAY ✦' };
+  const group = (id, name) => `<div class="cdn-group"><div class="cdn-cards"><span class="cdn-card" id="${id}-a">0</span><span class="cdn-card" id="${id}-b">0</span></div><span class="cdn-name">${name}</span></div>`;
   gate.innerHTML = `
     <div class="gate-ui">
-      <p class="gate-top">Until Jaehyun's <em>birthday</em></p>
-      <div class="gate-day">
-        <svg class="gate-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="80" class="dash"/></svg>
-        <svg class="gate-spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 L55 45 L100 50 L55 55 L50 100 L45 55 L0 50 L45 45Z"/></svg>
-        <h1 class="gate-num" id="gate-label"></h1>
+      <p class="gate-top">${GATE.top}</p>
+      <h1 class="gate-title">${GATE.title}</h1>
+      <p class="gate-sub">${GATE.sub}</p>
+      <div class="cdn-row" role="timer" id="cdn-row">
+        ${group('cd-d', 'DAYS')}<i class="cdn-colon">:</i>${group('cd-h', 'HOURS')}<i class="cdn-colon">:</i>${group('cd-m', 'MINUTES')}<i class="cdn-colon hide-m">:</i><div class="hide-m">${group('cd-s', 'SECONDS')}</div>
       </div>
-      <p class="gate-clock"><span class="roll" id="cd-h"></span><i>:</i><span class="roll" id="cd-m"></span><i>:</i><span class="roll" id="cd-s"></span></p>
-      <p class="gate-date">2026년 12월 4일 0시에 문이 열려요</p>
-    </div>`;
+    </div>
+    <div class="gate-band" aria-hidden="true"><div class="gate-band-track">${(GATE.band + '&nbsp;&nbsp;&nbsp;').repeat(16)}</div></div>`;
   document.body.appendChild(gate);
 
-  const label = () => { const n = daysLeft(Date.now()); return n > 0 ? 'D-' + n : 'D-DAY'; };
-  const setLabel = () => { const el = gate.querySelector('#gate-label'); el.textContent = label(); el.setAttribute('aria-label', '생일까지 ' + label()); };
-  setLabel();
-  const text = { burst() {}, twinkle() {}, setText: setLabel };      // (예전 별 글자 효과 자리)
-  gate.querySelector('.gate-day').addEventListener('click', e => starBurst(e.clientX, e.clientY, { count: 14 }));
-
-  // 숫자 한 칸이 바뀔 때: 지금 숫자는 위로 올라가며 사라지고, 새 숫자가 아래에서 올라와요
-  function roll(el, value) {
-    if (el.dataset.v === value) return;
-    el.dataset.v = value;
-    const old = el.querySelector('b');
-    const b = document.createElement('b');
-    b.textContent = value;
-    el.appendChild(b);
-    if (old && !CALM) {
-      old.animate([{ transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-60%)', opacity: 0, filter: 'blur(4px)' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' }).finished.then(() => old.remove());
-      b.animate([{ transform: 'translateY(60%)', opacity: 0, filter: 'blur(4px)' }, { transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' });
-    } else if (old) old.remove();
+  // 숫자 카드 한 장 바꾸기: 글자만 바꾸고 카드가 살짝 뒤집혀요 (글자가 겹쳐 쌓이지 않아요)
+  function setCard(id, ch) {
+    const el = gate.querySelector('#' + id);
+    if (!el || el.textContent === ch) return;
+    el.textContent = ch;
+    if (!CALM) el.animate([{ transform: 'rotateX(-80deg)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
   }
+  const two = n => String(Math.min(n, 99)).padStart(2, '0');
+  function setPair(id, n) { const t = two(n); setCard(id + '-a', t[0]); setCard(id + '-b', t[1]); }
 
-  const two = n => String(n).padStart(2, '0');
-  let shown = label();
   function tick() {
     const left = OPEN_AT.getTime() - Date.now();
     if (left <= 0 && params.get('gate') !== '1') {          // 0시가 됐다!
       clearInterval(timer);
-      text.burst();
       starBurst(innerWidth / 2, innerHeight / 2, { count: 60, spread: 1.6 });
       document.documentElement.classList.remove('locked');
       locked = false;
@@ -133,11 +125,11 @@ function showGate() {
       return;
     }
     const s = Math.max(0, Math.floor(left / 1000));
-    roll(gate.querySelector('#cd-h'), two(Math.floor(s % 86400 / 3600)));
-    roll(gate.querySelector('#cd-m'), two(Math.floor(s % 3600 / 60)));
-    roll(gate.querySelector('#cd-s'), two(s % 60));
-    text.twinkle();                                          // 1초마다 별 몇 개가 반짝
-    if (label() !== shown) { shown = label(); text.burst(); setTimeout(() => text.setText(shown), 700); }   // 날짜가 바뀌면 흩어졌다 다시 모이기
+    setPair('cd-d', Math.floor(s / 86400));
+    setPair('cd-h', Math.floor(s % 86400 / 3600));
+    setPair('cd-m', Math.floor(s % 3600 / 60));
+    setPair('cd-s', s % 60);
+    gate.querySelector('#cdn-row').setAttribute('aria-label', `생일까지 ${Math.floor(s / 86400)}일 ${Math.floor(s % 86400 / 3600)}시간 ${Math.floor(s % 3600 / 60)}분`);
   }
   const timer = setInterval(tick, 1000);
   tick();
@@ -260,6 +252,31 @@ function buildMenu() {
 }
 
 /* =========================================================
+   3-2) 게임처럼 '메뉴로' 돌아가기 (홈이 아닌 모든 방)
+   - 왼쪽 아래 '메뉴로' 버튼 또는 Esc 키 → 홈 첫 화면(게임 메뉴)으로 돌아가요.
+   - 창(편지·상세)이 열려 있거나 글을 쓰는 중이면 Esc 는 그 창만 닫아요.
+   ★ 버튼 글자는 아래 PADBAR 에서 바꿔요
+   ========================================================= */
+const PADBAR = { back: '앨범으로', home: 'index.html#album' };
+function setupPadBar() {
+  const here = location.pathname.split('/').pop() || 'index.html';
+  if (here === 'index.html' || document.getElementById('hub')) return;
+  const room = (PAGES.find(p => p[1] === here) || [])[0] || '';
+  if (room) try { localStorage.setItem('lastRoom', here); } catch (e) {}   // 시작 화면 '이어서 하기'가 여기로 데려와요
+  const bar = document.createElement('div');
+  bar.className = 'padbar';
+  bar.innerHTML = `<a class="padbar-back" href="${PADBAR.home}"><kbd>Esc</kbd><span>◀ ${PADBAR.back}</span></a>` + (room ? `<span class="padbar-room">${room}</span>` : '');
+  document.body.appendChild(bar);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (document.querySelector('dialog[open]') || document.documentElement.classList.contains('menu-open') || document.documentElement.classList.contains('locked')) return;
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+    if (document.documentElement.classList.contains('reading') || document.querySelector('.split')) return;   // 어록 책·답 창이 열려 있으면 그것부터 닫혀요
+    goToPage(PADBAR.home);
+  });
+}
+
+/* =========================================================
    4) 화면에 들어오면 나타나기: reveal(요소, 순서) → 보이는 순간 class="in"
    ========================================================= */
 const revealWatcher = 'IntersectionObserver' in window
@@ -283,8 +300,9 @@ function reveal(el, order = 0) {
 const SOUND_ON = true;          // ★ 효과음 켜기/끄기
 const SOUND_VOLUME = 0.5;       // ★ 기본 볼륨 (0 ~ 1)
 const soundCache = {};
+function soundOn() { try { return localStorage.getItem('sound') !== 'off'; } catch (e) { return true; } }   // 시작 화면 '설정'에서 끈 사람은 꺼둬요
 function playSound(src, volume = SOUND_VOLUME) {
-  if (!SOUND_ON) return;
+  if (!SOUND_ON || !soundOn()) return;
   if (!soundCache[src]) soundCache[src] = new Audio(src);
   const a = soundCache[src].cloneNode();
   a.volume = volume;
@@ -302,7 +320,7 @@ function playSound(src, volume = SOUND_VOLUME) {
    5-1) 크레용 글씨: data-crayon 이 붙은 글자를 한 글자씩 다른 색 + 살짝 비뚤게 + 크레용 질감
    예) <h2 class="crayon-title" data-crayon>오늘의 다이어리</h2>
    ========================================================= */
-const CRAYON_COLORS = ['#ffe07a', '#b9e86a', '#8fc7ff', '#b9a6ff', '#ffc38a', '#9ff0d4'];   // ★ 크레용 색 (어두운 바탕용)
+const CRAYON_COLORS = ['#ffe07a', '#7fd6b4', '#a9c8ff', '#cfe3ff', '#ffc38a', '#9fe3c8'];   // ★ 크레용 색 (어두운 바탕용)
 const CRAYON_DEEP = ['#3e7be0', '#4fa83a', '#eea01a', '#8065d8', '#1f9e98', '#e07c22'];     // ★ 크레용 색 (흰 종이용: data-crayon="deep")
 function setupCrayon() {
   // 크레용 질감 필터 (글자 가장자리를 울퉁불퉁 + 군데군데 비어 보이게) — 페이지에 한 번만 넣어요
@@ -390,7 +408,7 @@ function decorateHeads() {
    5-4) 반짝이 커서: 마우스를 움직이면 작은 무지갯빛 별가루가 꼬리처럼 흩날려요 (PC만)
    ★ 끄려면 GLITTER.on 을 false 로
    ========================================================= */
-const GLITTER = { on: true, every: 2, colors: ['#fff6d8', '#ffe07a', '#b9e86a', '#8fd8ff', '#c7b4ff', '#ffb8e0'] };
+const GLITTER = { on: true, every: 2, colors: ['#fff6d8', '#ffe07a', '#9fe3c8', '#cfe3ff', '#ffffff', '#ffc38a'] };
 function setupGlitterCursor() {
   if (!GLITTER.on || CALM || !matchMedia('(pointer: fine)').matches) return;
   let n = 0;
@@ -490,9 +508,8 @@ function setupChubbyStars() {
    ========================================================= */
 const SKY = {
   nebula: [                       // ★ 성운: [가로 위치(0~1), 세로 위치, 크기(화면 대비), 색, 진하기]
-    [0.18, 0.22, 0.55, '36,49,143', 0.55],     // 남색 구름 (왼쪽 위)
-    [0.82, 0.55, 0.55, '58,40,140', 0.42],     // 보라 구름 (오른쪽, 수평선 근처)
-    [0.62, 0.30, 0.38, '22,96,122', 0.30],     // 청록 구름
+    [0.18, 0.22, 0.55, '40,80,170', 0.5],      // 코발트 구름 (왼쪽 위)
+    [0.82, 0.55, 0.55, '60,150,170', 0.35],    // 청록 구름 (오른쪽, 수평선 근처)
     [0.50, 0.50, 0.30, '255,206,120', 0.10],   // 은하수 한가운데의 따뜻한 빛 (재현이의 따뜻함)
   ],
   band: -24,                      // ★ 은하수 띠 기울기 (도)
@@ -504,11 +521,95 @@ const SKY = {
 /* ---------- 밤바다 ----------
    화면 아래쪽은 바다예요. 바다에는 위쪽 하늘이 거꾸로 비치고, 물결 때문에 가로로 일렁여요.
    하늘에 떠 있는 큰 별(스타버스트) 아래로는 반짝이는 '별빛 길'이 바다 위에 생겨요. */
+
+/* ---------- 니트 도트 (뜨개질 무늬) ----------
+   그림 파일 없이 코드로 뜨개질 코(V 모양)를 한 땀씩 그려요.
+   HTML 에 <div class="knit-band" data-knit="motif"></div> 처럼 쓰면 그 자리에 띠가 생겨요.
+     data-knit="motif" : 눈송이 · 하트 · 닥스훈트 무늬 띠
+     data-knit="text"  : data-text 에 적은 영어 대문자·숫자를 뜨개질 글자로 (예: data-text="HAPPY JAEHYUN DAY")
+   무늬를 바꾸려면 아래 KNIT.motifs 의 '#' 그림을 고치면 돼요. ('#' = 뜨개질한 코, '.' = 빈칸) */
+const KNIT = {
+  stitch: 7,                       // ★ 코 하나 크기(px). 크면 굵직, 작으면 촘촘
+  bg: '#1a46aa',                   // ★ 바탕 실 색 (코발트)
+  fg: '#f4efe1',                   // ★ 무늬 실 색 (크림)
+  warm: '#ef5a4c',                 // ★ 하트 색 (따뜻한 포인트)
+  dog: '#ffb867',                  // ★ 닥스훈트 색 (따뜻한 포인트)
+  green: '#7fd6b4',                // ★ 지그재그 색 (쿨톤 초록)
+  motifs: {
+    snow: ['....#....', '.#..#..#.', '..#.#.#..', '...###...', '#########', '...###...', '..#.#.#..', '.#..#..#.', '....#....'],
+    heart: ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'],
+    dog: ['..###.............', '.#####..........#.', '######.........#..', '..##############..', '..##############..', '..##############..', '..##.........##...', '..##.........##...'],
+  },
+  order: ['snow', 'heart', 'dog', 'heart'],   // ★ 무늬 순서 (반복돼요)
+  font: {
+    A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'], D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+    E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'], H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+    J: ['..###', '...#.', '...#.', '...#.', '#..#.', '#..#.', '.##..'], L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+    N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'], O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+    P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'], U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+    V: ['#...#', '#...#', '#...#', '#...#', '.#.#.', '.#.#.', '..#..'], Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'],
+    0: ['.###.', '#..##', '#.#.#', '#.#.#', '##..#', '#...#', '.###.'], 1: ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'],
+    2: ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'], 4: ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
+    '.': ['.', '.', '.', '.', '.', '.', '#'], ' ': ['...', '...', '...', '...', '...', '...', '...'],
+  },
+};
+
+function setupKnit() {
+  document.querySelectorAll('.knit-band[data-knit]').forEach(el => {
+    const kind = el.dataset.knit, rows = [], put = (grid, y, x, pic, color) =>
+      pic.forEach((line, r) => [...line].forEach((ch, c) => { if (ch === '#') grid[y + r][x + c] = color; }));
+    let W, H, grid;
+    const zig = ['#...', '.#.#', '..#.'];   // 지그재그 3줄 (4칸마다 반복)
+    if (kind === 'text') {
+      const text = (el.dataset.text || 'HAPPY JAEHYUN DAY').toUpperCase();
+      const glyphs = [...text].map(ch => KNIT.font[ch] || KNIT.font[' ']);
+      const heart = KNIT.motifs.heart;
+      W = glyphs.reduce((w, g) => w + g[0].length + 1, 0) + 4 + heart[0].length + 4;
+      W = Math.ceil(W / 4) * 4;              // 지그재그가 이어지게 4의 배수로
+      H = 3 + 2 + 7 + 2 + 3;
+      grid = Array.from({ length: H }, () => Array(W).fill(null));
+      let x = 2; glyphs.forEach(g => { put(grid, 5, x, g, KNIT.fg); x += g[0].length + 1; });
+      put(grid, 5, x + 2, heart, KNIT.warm);
+    } else {
+      const items = KNIT.order.map(k => KNIT.motifs[k]);
+      W = items.reduce((w, m) => w + m[0].length + 4, 0); W = Math.ceil(W / 4) * 4;
+      H = 3 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 3;
+      grid = Array.from({ length: H }, () => Array(W).fill(null));
+      let x = 2;
+      KNIT.order.forEach(k => {
+        const m = KNIT.motifs[k], color = k === 'heart' ? KNIT.warm : k === 'dog' ? KNIT.dog : KNIT.fg;
+        put(grid, 6 + Math.floor((9 - m.length) / 2), x, m, color); x += m[0].length + 4;
+      });
+      for (let c = 0; c < W; c += 4) { grid[4][c] = KNIT.fg; grid[H - 5][c + 2] = KNIT.fg; }   // 점선 두 줄
+    }
+    for (let c = 0; c < W; c++) zig.forEach((line, r) => {   // 위아래 지그재그
+      if (line[c % 4] === '#') { grid[r][c] = KNIT.green; grid[H - 1 - r][c] = KNIT.green; }
+    });
+    // 그리기: 코 하나 = V 모양 (기울어진 타원 두 개)
+    const s = KNIT.stitch, dpr = 2, cv = document.createElement('canvas');
+    cv.width = W * s * dpr; cv.height = H * s * dpr;
+    const x2 = cv.getContext('2d'); x2.scale(dpr, dpr);
+    x2.fillStyle = KNIT.bg; x2.fillRect(0, 0, W * s, H * s);
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+      const cx = c * s + s / 2, cy = r * s + s / 2, color = grid[r][c];
+      x2.fillStyle = color || 'rgba(255,255,255,0.07)';     // 빈칸도 아주 옅게 그려서 뜨개 질감
+      [-1, 1].forEach(side => {
+        x2.save(); x2.translate(cx + side * s * 0.2, cy); x2.rotate(side * -0.5);
+        x2.beginPath(); x2.ellipse(0, 0, s * 0.2, s * 0.44, 0, 0, Math.PI * 2); x2.fill(); x2.restore();
+      });
+    }
+    el.style.backgroundImage = `url(${cv.toDataURL()})`;
+    el.style.backgroundSize = `${W * s}px ${H * s}px`;
+    el.style.setProperty('--knit-h', H * s + 'px');
+    el.style.setProperty('--knit-w', W * s + 'px');
+  });
+}
+
 const SEA = {
   horizon: 0.7,                   // ★ 수평선 높이 (화면 위에서부터 0~1). 0.7 = 위에서 70% 지점
   horizonMobile: 0.76,            // ★ 휴대폰에서의 수평선 높이
-  top: '#0b1858',                 // ★ 수평선 쪽 바다색 (하늘보다 한 톤 어둡게)
-  bottom: '#020619',              // ★ 화면 맨 아래 바다색 (깊은 남색)
+  top: '#17607a',                 // ★ 수평선 쪽 바다색: 쿨톤 청록 (예전 밤바다: '#0b1858')
+  bottom: '#062236',              // ★ 화면 맨 아래 바다색: 깊은 청록 남색
   reflect: 0.42,                  // ★ 하늘이 비치는 진하기 (0 = 안 비침, 1 = 거울)
   wave: 1,                        // ★ 일렁임 세기 (0 = 잔잔, 2 = 출렁)
   speed: 1,                       // ★ 일렁이는 속도
@@ -533,7 +634,7 @@ function setupSky() {
     c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // 매번 같은 하늘
     const g = ctx.createLinearGradient(0, 0, W * 0.2, hz);
-    g.addColorStop(0, '#040828'); g.addColorStop(0.6, '#0a165c'); g.addColorStop(1, '#1a3aa0');   // ★ 하늘색: 위는 깊은 밤, 수평선 쪽은 맑은 파랑
+    g.addColorStop(0, '#0a1f5e'); g.addColorStop(0.6, '#163c98'); g.addColorStop(1, '#3a6cc6');   // ★ 하늘색: 위는 짙은 코발트, 수평선 쪽은 맑은 겨울 파랑 (예전 밤하늘: '#040828','#0a165c','#1a3aa0')
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz + 2);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, hz); ctx.clip();      // 하늘 그림은 수평선 위에만
     ctx.globalCompositeOperation = 'lighter';
@@ -590,7 +691,7 @@ function setupSky() {
     ctx.restore();
     // 수평선 쪽 하늘이 살짝 밝게 (바다에 빛이 번지는 느낌)
     const hg = ctx.createLinearGradient(0, hz - H * 0.12, 0, hz);
-    hg.addColorStop(0, 'rgba(120,150,255,0)'); hg.addColorStop(1, 'rgba(150,170,255,0.18)');
+    hg.addColorStop(0, 'rgba(200,225,255,0)'); hg.addColorStop(1, 'rgba(220,235,255,0.16)');
     ctx.fillStyle = hg; ctx.fillRect(0, hz - H * 0.12, W, H * 0.12);
     // 바다 바탕
     const sg = ctx.createLinearGradient(0, hz, 0, H);
@@ -647,7 +748,7 @@ function setupSky() {
     sctx.drawImage(pathSpr, X - pathSpr.width / 2, 0);  // 별빛 길의 은은한 빛
     sctx.globalCompositeOperation = 'source-over';
     const dg = sctx.createLinearGradient(0, 0, 0, h);   // 아래로 갈수록 깊고 어둡게
-    dg.addColorStop(0, 'rgba(2,6,25,0)'); dg.addColorStop(1, 'rgba(2,6,25,0.45)');
+    dg.addColorStop(0, 'rgba(3,20,32,0)'); dg.addColorStop(1, 'rgba(3,20,32,0.4)');
     sctx.fillStyle = dg; sctx.fillRect(0, 0, W, h);
     // 수평선: 가는 빛의 선
     const lg = sctx.createLinearGradient(0, 0, W, 0);

@@ -1,94 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STORY — JAEHYUN DAY</title>
-  <link rel="icon" href="images/favicon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gaegu:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/common.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네가 좋아! · 입덕 계기 · JAEHYUN DAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/portrait.css">
 </head>
-<body>
+<body class="story-page">
 
-  <header class="nav">
-    <a class="logo" href="index.html">Jaehyun Day</a>
-    <nav class="links" aria-label="메뉴"><!-- 메뉴는 js/common.js 의 PAGES 목록으로 자동으로 만들어져요 --></nav>
-  </header>
+<div class="stage" id="stage">
+  <section class="scene story" aria-label="네가 좋아! 입덕 계기">
 
-  <main>
-    <!-- ===== 입덕 계기: LP 플레이어 (js/story.js) =====
-         팬 한 명의 입덕 이야기 = 곡 하나. 들어오자마자 모든 이야기가 '트랙 목록'에 있고,
-         ▶ 를 누르면 레코드가 돌며 한 곡씩 자동으로 넘어가요. (내용: data/letters.js 의 point · since · story) -->
-    <section class="lp" id="lp">
-      <!-- 왼쪽: 턴테이블 -->
-      <div class="turntable" id="turntable">
-        <div class="platter">
-          <div class="record" id="record">
-            <div class="record-label">
-              <span class="rl-no" id="rl-no">01</span>
-              <span class="rl-title" id="rl-title"></span>
-            </div>
-          </div>
-        </div>
-        <!-- 톤암 (바늘): 재생하면 레코드 위로 내려와요 -->
-        <div class="tonearm" aria-hidden="true"><i class="ta-base"></i><i class="ta-arm"></i><i class="ta-head"></i></div>
-        <!-- 조작 버튼 + 진행 막대 -->
-        <div class="tt-ctrl">
-          <button class="tt-btn" id="lp-prev" aria-label="이전 이야기">⏮</button>
-          <button class="tt-btn play" id="lp-play" aria-label="재생">▶</button>
-          <button class="tt-btn" id="lp-next" aria-label="다음 이야기">⏭</button>
-          <div class="tt-progress"><i id="lp-bar"></i></div>
-          <span class="tt-time" id="lp-time">0:00 / 0:00</span>
-        </div>
+    <!-- 왼쪽: 반쯤 보이는 LP (코드로 그려요) -->
+    <div class="disc" id="disc" aria-hidden="true">
+      <div class="disc-spin" id="disc-spin">
+        <i class="disc-shine"></i><i class="disc-label"></i><i class="disc-mark"></i>
       </div>
+      <div class="disc-gloss"></div>
+      <div class="disc-hole"></div>
+    </div>
+    <!-- 턴테이블 바늘 -->
+    <div class="arm" id="arm" aria-hidden="true"><i class="arm-base"></i><i class="arm-stick"></i><i class="arm-head"></i></div>
+    <div class="notes" id="notes" aria-hidden="true"></div>
 
-      <!-- 오른쪽: 제목 + 지금 재생 중 + 트랙 목록 -->
-      <div class="lp-info">
-        <h1 class="lp-title glow">How we <em>fell</em></h1>
-        <p class="ko-sub">우리가 빠진 순간</p>
-        <p class="lp-sub" id="lp-sub"></p>
-        <div class="lp-points" id="lp-points"></div>   <!-- 입덕 포인트 분류 버튼 -->
-        <div class="lp-now" id="lp-now">
-          <p class="tiny">Now playing</p>
-          <h2 id="np-title"></h2>
-          <p class="np-meta" id="np-meta"></p>
-          <p class="np-text" id="np-text"></p>
-          <button class="btn" id="np-open">편지 전체 보기 →</button>
-        </div>
-        <ol class="tracks" id="tracks"></ol>
-      </div>
-    </section>
-  </main>
+    <!-- 오른쪽 위: 제목 -->
+    <h1 class="s-title">네가 좋아!</h1>
+    <p class="s-sub">좋아하기로 결심한 순간들 <span id="s-count"></span></p>
 
-  <dialog class="letter" id="letter">
-    <div class="letter-inner">
-      <div class="letter-top">
-        <p class="tiny" id="l-no"></p>
-        <button class="btn" id="l-close" aria-label="닫기">✕</button>
+    <!-- 분류 버튼 -->
+    <div class="chips" id="chips" role="tablist" aria-label="분류"></div>
+
+    <!-- 지금 재생 중 -->
+    <div class="win now" id="now" aria-live="polite">
+      <div class="win-head"><span>♪ NOW PLAYING</span><span id="now-no">TRACK 01 / 512</span></div>
+      <div class="now-body" id="now-body">
+        <p class="now-genre" id="now-genre"></p>
+        <h2 class="now-name" id="now-name"></h2>
+        <p class="now-story" id="now-story"></p>
       </div>
-      <h2 id="l-keyword"></h2>
-      <p class="tiny" id="l-name"></p>
-      <p class="tiny" id="l-since"></p>
-      <div id="l-story">
-        <h3>입덕 계기</h3>
-        <p class="body"></p>
-      </div>
-      <div id="l-message">
-        <h3>Happy birthday, Jaehyun</h3>
-        <p class="body"></p>
+      <div class="now-bar"><i id="now-fill"></i></div>
+      <div class="now-ctrl">
+        <button class="round-ctl" id="prev" aria-label="이전 곡">⏮</button>
+        <button class="jelly yellow play" id="play" aria-label="재생"><i class="ic" aria-hidden="true"></i><span id="play-t">재생</span></button>
+        <button class="round-ctl" id="next" aria-label="다음 곡">⏭</button>
+        <button class="pill-pink shuffle" id="shuffle"><span>랜덤 뽑기</span></button>
       </div>
     </div>
-  </dialog>
 
-  <footer class="footer">
-    <p>본 사이트는 팬이 만든 비공식·비영리 사이트입니다.</p>
-    <p>© 2026 JAEHYUN DAY</p>
-  </footer>
+    <!-- 플레이리스트 -->
+    <div class="win list">
+      <div class="win-head"><span>PLAYLIST</span><span id="list-count"></span></div>
+      <ol class="tracks" id="tracks"></ol>
+    </div>
 
-  <script src="data/letters.js"></script>
-  <script src="js/letter-dialog.js"></script>
-  <script src="js/story.js"></script>
+    <a class="m-back s-back" href="index.html#album"><span>앨범으로</span></a>
+    <a class="s-close" href="index.html#album" aria-label="앨범으로 닫기"></a>
+  </section>
+</div>
+
+<script src="js/wave.js"></script>
+<script src="data/ipduk.js"></script>
+<script src="js/story-game.js"></script>
 </body>
 </html>
