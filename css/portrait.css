@@ -108,3 +108,8 @@
 .portrait .why { grid-template-columns: minmax(0,1fr); height: auto; gap: 24px; }
 .portrait .why .st { height: 620px; }
 .portrait .why .paper { height: 700px; }
+
+/* 모바일 앨범 편지 제목 및 설명 가독성 개선 */
+.portrait .a-info { min-height: 180px; height: auto; padding: 20px 30px; box-sizing: border-box; }
+.portrait .info-title { line-height: 1.3; margin-bottom: 12px; white-space: normal; }
+.portrait .info-text { line-height: 1.4; white-space: normal; overflow: visible; }
