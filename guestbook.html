@@ -262,14 +262,8 @@ const FIREBASE = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
 const $ = (id) => document.getElementById(id);
 
+
 function fit() {
-  // 입력창에 커서가 있을 때는 키보드 때문에 배율을 바꾸지 않음
-  const activeTag = document.activeElement.tagName;
-
-  if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
-    return;
-  }
-
   const portrait = innerWidth / innerHeight < 0.8;
 
   document.body.classList.toggle('portrait', portrait);
@@ -285,7 +279,20 @@ function fit() {
 // 화면 크기가 바뀌면 배율 재계산
 addEventListener('resize', fit);
 
-// 입력창에서 나왔을 때 키보드가 내려간 후 배율 재계산
+// 모바일 키보드가 열리고 닫힐 때 화면 배율 재계산
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', () => {
+    // 키보드가 열린 동안에는 배율을 변경하지 않음
+    const keyboardOpen =
+      visualViewport.height < innerHeight * 0.75;
+
+    if (!keyboardOpen) {
+      fit();
+    }
+  });
+}
+
+// 입력창에서 나왔을 때 배율 재계산
 function refitAfterBlur() {
   setTimeout(fit, 350);
 }
@@ -295,7 +302,6 @@ $('gb-msg').addEventListener('blur', refitAfterBlur);
 
 // 최초 화면 배율 설정
 fit();
-
 
 const list = $('gb-list'), status = $('gb-status'), more = $('gb-more');
 const say = (t) => { status.textContent = t; };
