@@ -6,17 +6,17 @@
 
 const LETTERS = [
   { img: 'env-pink', glow: '#ff8fd0',   x: 654,  y: 230, name: '네가 좋아!',   sub: 'ONEDOOR의 입덕 계기',  href: 'story.html',
-    info: '원도어들이 재현이에게 빠진 순간을 모았어요.' },
+    info: '갑작스러운 입덕... 눈 떠보니 원도어가 되어 있었던 사연에 대하여...☆' },
   { img: 'env-orange', glow: '#ff9a5c', x: 910,  y: 230, name: '넌 내 강아지', sub: '우리에게 재현이란?',    href: 'letters.html',
-    info: '"나에게 재현이란?" 한 줄 답장들이에요.' },
+    info: '넌 내 불꽃이자 별 때론 바람이자 꽃 땅 불 바람 그보다 I need you more!' },
   { img: 'env-yellow', glow: '#ffd84a', x: 1167, y: 230, name: 'FROM.재현',    sub: '재현이가 원도어에게',  href: 'quotes.html',
-    info: '재현이가 원도어에게 건넨 말, 연도별 어록이에요.' },
+    info: '사랑은 넘쳐야 해! 우리의 세상을 사랑으로 덮어준 재현이의 다정함' },
   { img: 'env-green', glow: '#7ee85c',  x: 650,  y: 572, name: 'TO.명재현',    sub: '우리가 재현이에게',    href: 'to.html',
-    info: '원도어가 재현이에게 보내는 편지예요.' },
-  { img: 'env-sky', glow: '#6fd0ff',    x: 906,  y: 572, name: 'B-DAY!',       sub: '태어나줘서 고마워',    href: 'messages.html',
-    info: '생일 축하 메시지를 모았어요.' },
+    info: '그리고 재현이의 세상을 덮어줄 우리의 사랑' },
+  { img: 'env-sky', glow: '#6fd0ff',    x: 906,  y: 572, name: 'Birthday!',       sub: '태어나줘서 고마워',    href: 'messages.html',
+    info: '같이 맞이할 400번의 생일 중 4번째 생일 축하해! 사전에 받아둔 생일 축하 메세지들 입니다 ♡' },
   { img: 'env-lilac', glow: '#a99bff',  x: 1162, y: 572, name: '방명록',       sub: '사랑은 넘쳐야 해!',    href: 'guestbook.html',
-    info: '다녀간 흔적을 남겨주세요.' },
+    info: '추후 방명록은 따로 아카이브 될 예정입니다!' },
 ];
 
 /* "1시간 전" 은 오픈 시각부터 지난 시간으로 계산해요 */
