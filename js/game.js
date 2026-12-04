@@ -59,7 +59,7 @@ function show(id) {
     document.body.classList.toggle('on-album', id === 'album');
     document.body.classList.toggle('on-manual', id === 'manual');
     document.body.classList.toggle('on-title', id === 'title');
-    history.replaceState(null, '', id === 'album' ? '#album' : location.pathname);
+    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + (id === 'album' ? '#album' : ''));
     const first = to.querySelector('button, a');
     if (first) first.focus({ preventScroll: true });
   };
@@ -166,3 +166,6 @@ if (location.hash === '#album') {
   $('title').hidden = true; $('album').hidden = false;
   document.body.classList.add('on-album'); document.body.classList.remove('on-title');
 }
+
+/* 주소창에 index.html 이 보이면 깔끔하게 지워요 (myungment.com/ 으로 보이게) */
+if (/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.hash);

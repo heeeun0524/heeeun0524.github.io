@@ -257,7 +257,7 @@ function buildMenu() {
    - 창(편지·상세)이 열려 있거나 글을 쓰는 중이면 Esc 는 그 창만 닫아요.
    ★ 버튼 글자는 아래 PADBAR 에서 바꿔요
    ========================================================= */
-const PADBAR = { back: '앨범으로', home: 'index.html#album' };
+const PADBAR = { back: '앨범으로', home: './#album' };
 function setupPadBar() {
   const here = location.pathname.split('/').pop() || 'index.html';
   if (here === 'index.html' || document.getElementById('hub')) return;

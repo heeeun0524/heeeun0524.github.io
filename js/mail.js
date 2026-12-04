@@ -130,7 +130,7 @@ addEventListener('resize', fit); fit();
   $('random').addEventListener('click', () => open(Math.floor(Math.random() * list.length)));
 
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (!pop.hidden) close(); else (window.waveTo ? window.waveTo('index.html#album') : (location.href = 'index.html#album')); }
+    if (e.key === 'Escape') { if (!pop.hidden) close(); else (window.waveTo ? window.waveTo('./#album') : (location.href = './#album')); }
     if (e.key === 'ArrowRight') (pop.hidden ? $('next') : $('pop-next')).click();
     if (e.key === 'ArrowLeft') (pop.hidden ? $('prev') : $('pop-prev')).click();
   });
