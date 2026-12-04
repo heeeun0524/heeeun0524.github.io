@@ -56,7 +56,7 @@
       <img src="images/game/env-lilac.webp" alt="">
       <h1>No.106 방명록<small>· 사랑은 넘쳐야 해!</small></h1>
     </div>
-    <a class="mclose" href="./#album" aria-label="앨범으로 닫기"></a>
+    <a class="mclose" href="index.html#album" aria-label="앨범으로 닫기"></a>
     <div class="mbanner">
       <h2>사랑은 넘쳐야 해!</h2>
       <p>우편 접수증에 마음을 적어 보내주세요</p>
@@ -83,7 +83,7 @@
       <button class="pill-pink gb-more" id="gb-more" hidden><span>더 보기</span></button>
     </div>
 
-    <a class="m-back mback" href="./#album"><span>앨범으로</span></a>
+    <a class="m-back mback" href="index.html#album"><span>앨범으로</span></a>
   </section>
 </div>
 <script src="js/wave.js"></script>
@@ -104,7 +104,7 @@ function fit() {
   document.documentElement.style.setProperty('--s', s);
 }
 addEventListener('resize', fit); fit();
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) window.waveTo('./#album'); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) window.waveTo('index.html#album'); });
 
 const list = $('gb-list'), status = $('gb-status'), more = $('gb-more');
 const say = (t) => { status.textContent = t; };

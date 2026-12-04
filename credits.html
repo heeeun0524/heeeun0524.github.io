@@ -81,8 +81,8 @@ body.credit-page { --tint: #ff8fb8; --tint-soft: #ffe0ec; --tint-deep: #d9558a; 
     <p class="c-count" id="c-count"></p>
     <button class="jelly yellow c-next" id="c-next"><span>다음 카드 ▼</span></button>
     <button class="pill-pink c-again" id="c-again"><span>처음부터</span></button>
-    <a class="m-back mback" href="./#album"><span>앨범으로</span></a>
-    <a class="mclose" href="./#album" aria-label="앨범으로 닫기"></a>
+    <a class="m-back mback" href="index.html#album"><span>앨범으로</span></a>
+    <a class="mclose" href="index.html#album" aria-label="앨범으로 닫기"></a>
   </section>
 </div>
 <script src="js/wave.js"></script>
@@ -130,7 +130,7 @@ body.credit-page { --tint: #ff8fb8; --tint-soft: #ffe0ec; --tint-deep: #d9558a; 
   $('c-next').addEventListener('click', next);
   $('c-again').addEventListener('click', () => { k = -1; next(); });
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') window.waveTo ? window.waveTo('./#album') : (location.href = './#album');
+    if (e.key === 'Escape') window.waveTo ? window.waveTo('index.html#album') : (location.href = 'index.html#album');
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
   });
   setTimeout(next, 700);
